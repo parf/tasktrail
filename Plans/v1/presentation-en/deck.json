@@ -1,0 +1,57 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T04:26:02Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "tasktrail: the idea",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "problem",
+  "picture",
+  "place",
+  "person",
+  "baton",
+  "states",
+  "living",
+  "gate",
+  "answer",
+  "learn",
+  "law",
+  "metrics",
+  "rule"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Why: what gets in the way today, and the big picture",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "How it works: its place, the person, handoffs, states, the living task",
+   "start": "place"
+  },
+  "s3": {
+   "description": "What is worth doing: checking questions and answers, the constitution, metrics, the main rule",
+   "start": "gate"
+  }
+ },
+ "faces": {
+  "golos-text": {
+   "family": "Golos Text",
+   "href": "https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..800&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&display=swap"
+  }
+ },
+ "designSystems": []
+}

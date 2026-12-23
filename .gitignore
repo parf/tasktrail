@@ -1,0 +1,20 @@
+tmp/
+__pycache__/
+*.pyc
+*.db
+*.db-*
+
+# secrets and local settings: never commit (keys live in ~/.config/secrets/)
+.env
+.env.*
+!.env.example
+/secrets/
+*.pem
+*.key
+*.p12
+.npmrc
+*.local.*
+.claude/settings.local.json
+
+# the private part: its own repository (parf/tasktrail-private), never public
+/private/
