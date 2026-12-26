@@ -93,6 +93,30 @@ kept privately, in `private/brainstorm/owner-words.md`.
 - 👾 The asker then chooses: wait longer, ask somebody else, go on with a provisional answer, or drop the question.
 - 👾 The answer to a question at project level is kept for the project, so later tasks do not ask it again.
 
+### Sign-off, review, test
+
+- 👤 Three more kinds of interaction:
+
+| 👤 Kind | What happens |
+|---|---|
+| sign-off | somebody signs the work off |
+| review | somebody reviews it and returns the ticket, through the event system |
+| test | somebody tests it and returns the ticket |
+
+- 👾 Returned means back to the one who sent it, with a result: passed, or what is wrong. The return is an event, so it
+  can start automation.
+- 👾 Sign-off is the "approval" named under Interactions: a decision by someone with the right to make it. Review and test
+  produce findings.
+
+### Workers
+
+- 👤 Workers take tasks and add their progress to them.
+- 👤 A worker can postpone a task for a while.
+- 👤 Or start reviews and tests in parallel, each for a specific commit.
+- 👾 So the worker can go on meanwhile, and a result says which commit it is about.
+- 👾 Open: when newer commits exist by the time a result arrives, does it still count, or is the check repeated?
+- 👾 A postponed task says until when or for what it waits, so that it comes back by itself.
+
 ### The task as it stands now
 
 - 👤 What disturbs the owner most in existing systems: a huge trail of comments that soon lose their meaning, because
