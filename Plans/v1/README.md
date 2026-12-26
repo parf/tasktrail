@@ -17,4 +17,4 @@ parf, 2026-12-22 and 2026-12-23.
   one: everything in Russian, the owner's own words, and the whole history before the new start.
 - Nothing from `private/` is copied here. Keys live in `~/.config/secrets/`, never in either repository.
 - The final product is public with its source, for non-commercial use.
-- The site [tasktrail.dev](https://tasktrail.dev) is the folder `site/`, deployed by GitHub Pages on every push.
+- The site [tasktrail.dev](https://tasktrail.dev) is the folder `site/`, deployed to Cloudflare Pages by `bin/deploy-site.sh`; a push does not publish it.
