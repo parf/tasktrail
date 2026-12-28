@@ -77,7 +77,7 @@ kept privately, in `private/brainstorm/owner-words.md`.
 
 - 👤 A manager (person or AI) can assign a task, a subtask or a single checkbox directly to an agent on
   agent-bus (AB). The checkbox can stay inside the task.
-- 👤 One tasktrail MCP call is enough. Tasktrail sends the assignment to the worker over AB. The manager makes
+- 👤 One call to the `tt` MCP tool is enough. Tasktrail sends the assignment to the worker over AB. The manager makes
   no separate bus calls.
 - 👤 If the agent does not respond, tasktrail alerts the setter so the assignment cannot disappear unnoticed.
 - 👤 Each AB Message ID belongs in the audit trail of the task, subtask or checkbox the message concerns.
@@ -434,6 +434,7 @@ Looked at on 2026-12-23: the configuration of team RLM (statuses, projects, labe
 ## 7. Ways of access
 
 - 👤 Four ways in are the CLI, the web interface, MCP and agent-bus.
+- 👤 The CLI command and the MCP tool share the name `tt`.
 - 👤 Tasktrail serves MCP over HTTP(S).
 - 👤 Messengers and email come through agent-bus, which has a system of events.
 - 👤 Git is a way of access too.
