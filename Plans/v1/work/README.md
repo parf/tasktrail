@@ -26,7 +26,7 @@ The core can run with a test clock and in-memory adapters. It imports no Axum, A
 | Rules | Tag transitions, dependencies, blocked work, required permissions and completion conditions | Current state and events |
 | Application | Shared actions, authority checks, conflict handling, atomic changes and intended external actions | The three domain modules and interfaces for storage, time and external actions |
 | History and storage | Durable changes, audit trail, request deduplication, pending actions, recovery and cursor-based reads | Storage interface and event format |
-| Views | Asked of me, task, board, trail, visible changes and permitted actions per caller | Saved facts and project access rules |
+| Views | Asked of me, task, trail, planning, work and deployment views as boards or lists, visible changes and permitted actions per caller | Saved facts and project access rules |
 | AB client | Existing Rust SDK, messages, receipts, schedules, queues, subscriptions and helper calls | [AB contract](agent-bus.md) |
 | Channels | Messenger card presentation, reply association, admission, Git and external tracker mappings, reporting | AB client and application actions |
 | AI assistance | Inputs, cost limits, validation, proposed edits and human decision boundaries | AB `#ai` and application actions |

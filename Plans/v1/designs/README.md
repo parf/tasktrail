@@ -4,18 +4,35 @@
 sidebar with “Needs you” and C · Night's distinct human portraits and agent avatars. The dark background
 belongs to the original Night study.
 
-Download [board.html](board.html) and open it in a browser. The demo uses 12 fictional tasks and works
+Download [board.html](board.html) and open it in a browser. The demo uses fictional examples and works
 offline. Reloading restores the sample data and clears saved filters. No agent receives a message.
 
 ## Try the view switcher
 
+Choose **Ideas & Planning**, **Work to be done** or **Deployment Statuses**. Each view has its own
+stages. **New** shows the first stage, **Active** the intermediate stages and **Recently done** the
+final stage within the last seven days of the sample. **All** includes older results.
+
+- In **Ideas & Planning**, try **Recently done**. TT-248 ended in a decision to keep manual confirmation.
+- In **Work to be done**, TT-203 is complete. Its installation is a separate follow-up, TT-196, under
+  **Deployment Statuses → New**. Answering the scheduling question on TT-189 leaves it blocked until
+  the installer reports a change.
+
+Switch between **Board** and **List** to see the same selection. The sidebar counts requests across
+all three views. The **Needs you** filter above the board narrows the current view. In this demo,
+drag and **Move to** are available in **Work to be done** only.
+
+## Try the board layouts
+
+Start in **Work to be done** with all filters cleared.
+
 1. In **Projects**, filter by **Major** and **Feature**. Save that combination as “Major features”.
 2. Switch to **People** to see who owns the work, then **Triage** to group by type. Both views should
-   still show TT-224 and TT-219. The two requests in **Needs you** stay within reach.
+   still show TT-224 and TT-219.
 3. Swap X and Y. Clear the filters, then select “Major features” again. The same two tasks return and
    the axes stay where you put them.
 
-Views control the layout. Quick filters control which tasks appear. Neither changes a task.
+Projects, People and Triage change the board axes and preserve the selection.
 **Columns** and **Rows** offer stage, project, assignee and type. Choose **None** for rows to get a
 single lane. The demo keeps empty columns visible as drop targets. The planned board hides them until needed.
 

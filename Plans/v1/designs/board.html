@@ -52,8 +52,16 @@ summary{cursor:pointer;display:none}
 /* Top */
 header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px 11px 18px}
 h1{font-size:25px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
-#shown{color:var(--soft)}
-.layout{display:flex;align-items:center;gap:6px;flex:1}
+#shown{color:var(--soft);white-space:nowrap}
+.layout{display:flex;align-items:center;gap:6px;width:100%}
+.scopes{display:flex;gap:2px;align-self:stretch;margin-left:6px}
+.scopes button{height:36px;padding:0 13px;border:0;border-bottom:3px solid transparent;background:none;font-size:14.5px;font-weight:600;color:var(--soft);white-space:nowrap}
+.scopes button:hover{color:var(--ink);border-color:var(--rule)}
+.scopes button[aria-pressed=true]{color:var(--violet);border-color:var(--violet)}
+.scopes button b{font-weight:400;margin-left:5px}
+.scopes .short{display:none}
+#about{color:var(--soft);flex:1 1 260px;font-size:12.5px;line-height:1.35}
+.life{margin-right:4px}.life button{padding:0 10px;white-space:nowrap}.life button span{margin-left:4px;opacity:.8}
 .views{display:flex;margin-right:auto;border:1px solid var(--rule);border-radius:7px;padding:2px}
 .views button{height:27px;padding:0 12px;border:0;border-radius:5px;background:none;color:var(--soft)}
 .views button:hover{color:var(--ink);background:var(--card)}
@@ -173,6 +181,11 @@ h1{font-size:25px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
 .ok h3{font-weight:500;color:var(--soft)}
 .ok .state .i{color:var(--green);stroke-width:2.2}
 
+.off{background:var(--ground);border-color:var(--hair)}
+.off h3{font-weight:500;color:var(--soft)}
+.fixed .card{padding-left:11px;cursor:default}
+.fixed .card:is(.alert,.ask){padding-left:9px}
+
 /* Drag */
 .dragging,.dragging *{cursor:grabbing!important}
 .card.ghost{background:transparent;border:1.5px dashed #a5946c}
@@ -216,6 +229,9 @@ dialog .f select{width:100%;max-width:none;height:40px}
 #toast button{height:32px;padding:0 12px;border:1px solid #8d866f;border-radius:5px;background:none;font-weight:600;white-space:nowrap}
 footer{padding:11px 18px 66px;color:var(--soft);font-size:12.5px}
 
+@media (max-width:1330px) and (min-width:761px){
+  .life button{padding:0 8px}.chip button:first-child{padding:0 9px}.f select{padding:0 21px 0 8px}.f::after{right:8px}
+}
 @media (max-width:1100px) and (min-width:761px){
   .app{grid-template-columns:176px minmax(0,1fr)}
   .board{--side:92px;--min:218px}
@@ -229,7 +245,7 @@ footer{padding:11px 18px 66px;color:var(--soft);font-size:12.5px}
   .brand{padding:12px 14px 8px}.brand svg{width:28px;height:28px}
   .needs,.needs.clear{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:4px;border-radius:0;border-width:1px 0 1px 5px;padding:2px 8px 2px 10px}
   .needs h2{padding:0 6px 0 0;white-space:nowrap;gap:6px}
-  .needs button{width:auto;min-height:42px;align-items:center;padding:0 9px;font-weight:600}
+  .needs button{width:auto;min-height:42px;align-items:center;gap:5px;padding:0 6px;font-weight:600}
   .needs button .i{margin:0}
   .needs small{display:none}
   .needs.clear{min-height:44px}
@@ -242,6 +258,11 @@ footer{padding:11px 18px 66px;color:var(--soft);font-size:12.5px}
   h1{font-size:22px}
   .filters{width:calc(100% + 28px);margin:0 -14px;padding:2px 14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .f{flex:none}
+  .scopes{order:-1;width:calc(100% + 28px);margin:-6px -14px 2px;border-bottom:1px solid var(--rule)}
+  .scopes button{flex:1 1 auto;height:44px;padding:0 6px}
+  .scopes .long{display:none}.scopes .short{display:inline}
+  #about{flex:1 0 100%;margin-top:-6px}
+  .life{margin-right:0}
   .layout{width:calc(100% + 28px);flex:none;margin:0 -14px;padding:2px 14px;overflow-x:auto;scrollbar-width:none}
   .views{flex:none;margin-right:4px}.views button{height:38px}
   .layout label{flex:none}#swap{width:42px;height:42px;flex:none}
@@ -298,6 +319,7 @@ footer{padding:11px 18px 66px;color:var(--soft);font-size:12.5px}
   <symbol id="swapi" viewBox="0 0 16 16"><path d="M2 5.500h11M10 2.500l3 3-3 3M14 10.500H3M6 7.500l-3 3 3 3"/></symbol>
   <symbol id="chev" viewBox="0 0 16 16"><path d="M5.500 2.500 11 8l-5.500 5.500"/></symbol>
   <symbol id="dots" viewBox="0 0 16 16"><circle cx="3" cy="8" r="1.500"/><circle cx="8" cy="8" r="1.500"/><circle cx="13" cy="8" r="1.500"/></symbol>
+  <symbol id="no" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M3.800 3.800l8.400 8.400"/></symbol>
   <symbol id="plain" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.500"/></symbol>
   <symbol id="x" viewBox="0 0 16 16"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></symbol>
   <symbol id="av-Builder" viewBox="0 0 24 24"><circle cx="12" cy="3.2" r="1.15" fill="#2f6672"/><path d="M12 4v1.7" stroke="#2f6672" stroke-width="1.1" stroke-linecap="round"/><rect x="5" y="5.7" width="14" height="10.5" rx="5.2" fill="#2f6672"/><rect x="7.5" y="8.9" width="9" height="4.1" rx="2" fill="#0d0f13"/><circle cx="10" cy="11" r="1.15" fill="#e2fbff"/><circle cx="14" cy="11" r="1.15" fill="#e2fbff"/><rect x="3.3" y="9.3" width="1.7" height="3.4" rx=".85" fill="#2f6672" opacity=".7"/><rect x="19" y="9.3" width="1.7" height="3.4" rx=".85" fill="#2f6672" opacity=".7"/><path d="M8.4 17.6h7.2l1 3.2H7.4z" fill="#2f6672" opacity=".45"/></symbol>
@@ -317,11 +339,14 @@ footer{padding:11px 18px 66px;color:var(--soft);font-size:12.5px}
   <main>
     <header>
       <h1>Release 1.8</h1><span id="shown" role="status"></span>
+      <div class="scopes" id="scopes" role="group" aria-label="Kind of work"></div>
+      <p id="about"></p>
       <div class="layout" id="layout"></div>
       <div class="filters" role="group" aria-label="Filters" id="filters"></div>
     </header>
     <div class="board" id="board"></div>
-    <footer><span id="hint"></span> Design demo: nothing is sent, and reloading resets the board and saved filters.</footer>
+    <footer><p><span id="hint"></span>New: in the first stage. Active: every stage in between, also when blocked. Recently done: finished in the last 7 days, older results are under All. Today is Dec 28 in this sample.</p>
+      <p>Design demo: nothing is sent, and reloading resets the board and saved filters.</p></footer>
   </main>
 </div>
 <dialog id="dlg" aria-labelledby="dlgt"></dialog>
@@ -350,29 +375,59 @@ footer{padding:11px 18px 66px;color:var(--soft);font-size:12.5px}
       </svg></div></template>
 <script>
 (() => {
-const STAGES = ['Backlog','In progress','Review','Done'], PROJECTS = ['Exports','Imports','Accounts','Docs'];
+const SCOPES = {
+  ideas:{name:'Ideas & Planning', short:'Ideas', stages:['Proposed','Exploring','Decided'],
+    about:'No code yet, and maybe never. A decision does not start work. Cards stay put in this demo.'},
+  work:{name:'Work to be done', short:'Work', stages:['Backlog','In progress','Review','Done'],
+    about:'Changes being made. Anything waiting to be installed is under Deployment Statuses.'},
+  deploy:{name:'Deployment Statuses', short:'Deployments', stages:['Pending install','Installing','Blocked','Verified'],
+    about:'Finished work on its way to users. You can answer questions here. Only the installer reports status.'}
+};
+let scope = 'work', life = '';
+const PROJECTS = ['Exports','Imports','Accounts','Docs'];
 const PEOPLE = ['Mira','Jon'], AGENTS = ['Builder','Tester','Writer'], isBot = n => AGENTS.includes(n);
 let tasks = [
-  {id:'TT-227',date:'Dec 22',title:'Remove expired files',project:'Exports',stage:'Backlog',who:'Builder',size:'Minor',type:'Task',when:'Near future',kind:'wait',note:'Waiting for TT-221'},
-  {id:'TT-218',date:'Dec 28',title:'Retry failed exports',project:'Exports',stage:'In progress',who:'Builder',size:'Major',type:'Bug',when:'Now',kind:'alert',note:'14 exports failed twice. Disk full.',acts:['Retry']},
-  {id:'TT-224',date:'Dec 28',title:'Add CSV preview',project:'Exports',stage:'In progress',who:'Builder',size:'Major',type:'Feature',when:'Now',rev:'7c9a3d',note:'7c9a3d is ready for review'},
-  {id:'TT-230',date:'Dec 17',title:'Suggest matches for unknown columns',project:'Imports',stage:'Backlog',who:'Jon',size:'Minor',type:'Idea',when:'Future'},
-  {id:'TT-219',date:'Dec 27',title:'Resume an interrupted upload',project:'Imports',stage:'In progress',who:'Builder',size:'Major',type:'Feature',when:'Now',note:'3 of 5 parts done'},
-  {id:'TT-212',date:'Dec 28',title:'Test the import queue',project:'Imports',stage:'Review',who:'Tester',size:'Minor',type:'Task',when:'Now',kind:'wait',note:'Waiting for agent, 18 min'},
-  {id:'TT-206',date:'Dec 23',title:'Detect the file encoding',project:'Imports',stage:'Done',who:'Builder',size:'Minor',type:'Bug',when:'Now',rev:'e10b52',kind:'ok',note:'Verified at e10b52'},
-  {id:'TT-239',date:'Dec 18',title:'Shorten the invite email',project:'Accounts',stage:'Backlog',who:'Writer',size:'Minor',type:'Task',when:'Paused'},
-  {id:'TT-221',date:'Dec 27',title:'Choose a retention period',project:'Accounts',stage:'In progress',who:'Mira',size:'Major',type:'Task',when:'Now',kind:'ask',note:'Keep files for 30 or 90 days?',acts:['30 days','90 days']},
-  {id:'TT-203',date:'Dec 24',title:'Fix duplicate invites',project:'Accounts',stage:'Done',who:'Builder',size:'Minor',type:'Bug',when:'Now',rev:'b83f06',kind:'ok',note:'Verified at b83f06'},
-  {id:'TT-211',date:'Dec 26',title:'Update release notes',project:'Docs',stage:'In progress',who:'Writer',size:'Minor',type:'Task',when:'Near future',kind:'info',note:'Draft now covers TT-203 and TT-206'},
-  {id:'TT-215',date:'Dec 28',title:'Check the import guide',project:'Docs',stage:'Review',who:'Mira',size:'Minor',type:'Task',when:'Near future',rev:'41be09',note:'Reading 41be09'}
+  {id:'TT-227',scope:'work',date:'Dec 22',title:'Remove expired files',project:'Exports',stage:'Backlog',who:'Builder',size:'Minor',type:'Task',when:'Near future',kind:'wait',note:'Waiting for TT-221'},
+  {id:'TT-218',scope:'work',date:'Dec 28',title:'Retry failed exports',project:'Exports',stage:'In progress',who:'Builder',size:'Major',type:'Bug',when:'Now',kind:'alert',note:'14 exports failed twice. Disk full.',acts:['Retry']},
+  {id:'TT-224',scope:'work',date:'Dec 28',title:'Add CSV preview',project:'Exports',stage:'In progress',who:'Builder',size:'Major',type:'Feature',when:'Now',rev:'7c9a3d',note:'7c9a3d is ready for review'},
+  {id:'TT-230',scope:'work',date:'Dec 17',title:'Suggest matches for unknown columns',project:'Imports',stage:'Backlog',who:'Jon',size:'Minor',type:'Idea',when:'Future'},
+  {id:'TT-219',scope:'work',date:'Dec 27',title:'Resume an interrupted upload',project:'Imports',stage:'In progress',who:'Builder',size:'Major',type:'Feature',when:'Now',note:'3 of 5 parts done'},
+  {id:'TT-212',scope:'work',date:'Dec 28',title:'Test the import queue',project:'Imports',stage:'Review',who:'Tester',size:'Minor',type:'Task',when:'Now',kind:'wait',note:'Waiting for agent, 18 min'},
+  {id:'TT-206',scope:'work',doneOn:23,date:'Dec 23',title:'Detect the file encoding',project:'Imports',stage:'Done',who:'Builder',size:'Minor',type:'Bug',when:'Now',rev:'e10b52',kind:'ok',note:'Verified at e10b52'},
+  {id:'TT-239',scope:'work',date:'Dec 18',title:'Shorten the invite email',project:'Accounts',stage:'Backlog',who:'Writer',size:'Minor',type:'Task',when:'Paused'},
+  {id:'TT-221',scope:'work',date:'Dec 27',title:'Choose a retention period',project:'Accounts',stage:'In progress',who:'Mira',size:'Major',type:'Task',when:'Now',kind:'ask',note:'Keep files for 30 or 90 days?',acts:['30 days','90 days']},
+  {id:'TT-203',scope:'work',doneOn:24,date:'Dec 24',title:'Fix duplicate invites',project:'Accounts',stage:'Done',who:'Builder',size:'Minor',type:'Bug',when:'Now',rev:'b83f06',kind:'ok',note:'Verified at b83f06'},
+  {id:'TT-211',scope:'work',date:'Dec 26',title:'Update release notes',project:'Docs',stage:'In progress',who:'Writer',size:'Minor',type:'Task',when:'Near future',kind:'info',note:'Draft now covers TT-203 and TT-206'},
+  {id:'TT-215',scope:'work',date:'Dec 28',title:'Check the import guide',project:'Docs',stage:'Review',who:'Mira',size:'Minor',type:'Task',when:'Near future',rev:'41be09',note:'Reading 41be09'},
+  {id: "TT-242", "scope": "ideas", "date": "Dec 27", "title": "Preview a file before import", "project": "Imports", "stage": "Proposed", "who": "Jon", "size": "Minor", "type": "Idea", "when": "Future", "kind": "", "note": "Asked for by 2 teams"},
+  {id: "TT-243", "scope": "ideas", "date": "Dec 18", "title": "Send a weekly export summary", "project": "Exports", "stage": "Proposed", "who": "Mira", "size": "Minor", "type": "Idea", "when": "Future", "kind": "", "note": ""},
+  {id: "TT-244", "scope": "ideas", "date": "Dec 27", "title": "Let a guest see one board", "project": "Accounts", "stage": "Exploring", "who": "Writer", "size": "Major", "type": "Feature", "when": "Near future", "kind": "", "note": "Comparing 3 ways to invite"},
+  {id: "TT-245", "scope": "ideas", "date": "Dec 28", "title": "Explain import errors in plain words", "project": "Imports", "stage": "Exploring", "who": "Writer", "size": "Minor", "type": "Idea", "when": "Now", "kind": "wait", "note": "Waiting for agent, 40 min"},
+  {id: "TT-246", "scope": "ideas", "date": "Dec 24", "title": "Split the long setup guide", "project": "Docs", "stage": "Exploring", "who": "Mira", "size": "Minor", "type": "Task", "when": "Paused", "kind": "", "note": "Outline has 4 parts"},
+  {id: "TT-247", "scope": "ideas", "date": "Dec 26", "title": "Run exports overnight", "project": "Exports", "stage": "Decided", "who": "Jon", "size": "Major", "type": "Feature", "when": "Near future", "kind": "ok", "note": "Yes, planned for 1.9", "doneOn": 26},
+  {id: "TT-248", "scope": "ideas", "date": "Dec 23", "title": "Merge duplicate accounts on their own", "project": "Accounts", "stage": "Decided", "who": "Mira", "size": "Minor", "type": "Idea", "when": "Now", "kind": "off", "note": "No, a person confirms each one", "doneOn": 23},
+  {id: "TT-249", "scope": "ideas", "date": "Dec 12", "title": "Translate the help pages", "project": "Docs", "stage": "Decided", "who": "Writer", "size": "Minor", "type": "Idea", "when": "Future", "kind": "off", "note": "No, too few readers for now", "doneOn": 12},
+  {id: "TT-196", "scope": "deploy", "date": "Dec 27", "title": "Install the duplicate invites fix", "project": "Accounts", "stage": "Pending install", "who": "Builder", "size": "Minor", "type": "Bug", "when": "Near future", "kind": "", "note": "Follows TT-203, ready in 1.7.4"},
+  {id: "TT-198", "scope": "deploy", "date": "Dec 28", "title": "Raise the file size limit", "project": "Imports", "stage": "Pending install", "who": "Tester", "size": "Minor", "type": "Task", "when": "Near future", "kind": "", "note": "1.7.4 is built, not installed"},
+  {id: "TT-193", "scope": "deploy", "date": "Dec 28", "title": "Fix the password reset link", "project": "Accounts", "stage": "Installing", "who": "Builder", "size": "Major", "type": "Bug", "when": "Now", "kind": "", "note": "On 2 of 3 servers"},
+  {id: "TT-191", "scope": "deploy", "date": "Dec 28", "title": "Align dates in exports", "project": "Exports", "stage": "Installing", "who": "Tester", "size": "Minor", "type": "Bug", "when": "Now", "kind": "", "note": "Test site ready, live site next"},
+  {id: "TT-189", "scope": "deploy", "date": "Dec 27", "title": "Move account files to new storage", "project": "Accounts", "stage": "Blocked", "who": "Mira", "size": "Major", "type": "Task", "when": "Now", "kind": "ask", "note": "Needs 10 minutes offline. When?", "acts": ["Tonight", "Tomorrow"]},
+  {id: "TT-187", "scope": "deploy", "date": "Dec 27", "title": "Import from spreadsheets", "project": "Imports", "stage": "Blocked", "who": "Builder", "size": "Minor", "type": "Feature", "when": "Near future", "kind": "wait", "note": "Waiting for TT-189"},
+  {id: "TT-185", "scope": "deploy", "date": "Dec 26", "title": "Search inside the guide", "project": "Docs", "stage": "Verified", "who": "Tester", "size": "Minor", "type": "Feature", "when": "Now", "kind": "ok", "note": "Live, checked Dec 26", "doneOn": 26},
+  {id: "TT-182", "scope": "deploy", "date": "Dec 14", "title": "Repair broken guide links", "project": "Docs", "stage": "Verified", "who": "Writer", "size": "Minor", "type": "Bug", "when": "Now", "kind": "ok", "note": "Live, checked Dec 14", "doneOn": 14}
 ];
-const DIMS = {stage:['Stage',STAGES],project:['Project',PROJECTS],who:['Assignee',[...PEOPLE,...AGENTS]],type:['Type',['Bug','Feature','Idea','Task']]};
+const stages = () => SCOPES[scope].stages, here = () => tasks.filter(t => t.scope === scope), fixed = () => scope !== 'work';
+const DIMS = {get stage() { return ['Stage', stages()]; },project:['Project',PROJECTS],who:['Assignee',[...PEOPLE,...AGENTS]],type:['Type',['Bug','Feature','Idea','Task']]};
 const VIEWS = {Projects:['stage','project'],People:['stage','who'],Triage:['stage','type']};
 const QUICK = {'Needs you':t => t.kind==='alert'||t.kind==='ask','Waiting':t => t.kind==='wait','With agents':t => isBot(t.who)};
 const FILTERS = {project:['All projects',PROJECTS],who:['Anyone',[...PEOPLE,...AGENTS]],size:['Any size',['Major','Minor']],
   type:['Any type',['Bug','Feature','Idea','Task']],when:['Any time',['Now','Near future','Future','Paused']]};
+/* Same meaning in every scope. A finished task sits in its scope's last stage. */
+const ended = t => t.stage === SCOPES[t.scope].stages.at(-1);
+const first = t => t.stage === SCOPES[t.scope].stages[0];
+const LIFE = {New:first, Active:t => !first(t) && !ended(t), 'Recently done':t => ended(t) && t.doneOn >= 22};
 const LABEL = {project:'Project',who:'Assignee',size:'Size',type:'Type',when:'When'};
-const GLYPH = {alert:'alert',ask:'ask',info:'info',wait:'clock',ok:'check'};
+const GLYPH = {alert:'alert',ask:'ask',info:'info',wait:'clock',ok:'check',off:'no'};
 const $ = s => document.querySelector(s), board = $('#board'), toast = $('#toast'), dlg = $('#dlg');
 let ax = {x:'stage',y:'project'}, flt = {}, quick = [], saved = [], naming = false, mode = 'board', group = 'stage';
 const folded = new Set();
@@ -380,11 +435,11 @@ const find = id => tasks.find(t => t.id === id), cardOf = id => document.getElem
 const icon = n => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
 const avatar = n => `<svg class="av${isBot(n)?' bot':''}" role="img" aria-label="${isBot(n)?'Agent':'Person'}"><use href="#av-${n}"/></svg>`;
 const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
-const visible = t => Object.keys(flt).every(k => !flt[k] || t[k] === flt[k]) && quick.every(q => QUICK[q](t));
-const state = () => JSON.stringify([Object.keys(FILTERS).map(k => flt[k]||''), [...quick].sort()]);
-const clear = () => { flt = {}; quick = []; naming = false; };
-const applyState = s => { const [f,q] = JSON.parse(s); flt = {}; Object.keys(FILTERS).forEach((k,i) => flt[k] = f[i]); quick = q; naming = false; };
-const steps = s => `<svg class="steps" viewBox="0 0 58 18" aria-hidden="true"><path d="M5 9h48" stroke="#a5946c" stroke-width="2" stroke-dasharray=".1 5" stroke-linecap="round"/>${STAGES.map((n,i)=>`<circle cx="${6+i*15.300}" cy="9" r="${n===s?5.500:3}" fill="${n===s?'#2a2822':'#cdbd98'}"/>`).join('')}</svg>`;
+const visible = t => Object.keys(flt).every(k => !flt[k] || t[k] === flt[k]) && quick.every(q => QUICK[q](t)) && (!life || LIFE[life](t));
+const state = () => JSON.stringify([Object.keys(FILTERS).map(k => flt[k]||''), [...quick].sort(), life]);
+const clear = () => { flt = {}; quick = []; life = ''; naming = false; };
+const applyState = s => { const [f,q,l] = JSON.parse(s); flt = {}; Object.keys(FILTERS).forEach((k,i) => flt[k] = f[i]); quick = q; life = l; naming = false; };
+const steps = s => `<svg class="steps" viewBox="0 0 58 18" aria-hidden="true"><path d="M5 9h48" stroke="#a5946c" stroke-width="2" stroke-dasharray=".1 5" stroke-linecap="round"/>${stages().map((n,i,a)=>`<circle cx="${6+i*46/(a.length-1)}" cy="9" r="${n===s?5.500:3}" fill="${n===s?'#2a2822':'#cdbd98'}"/>`).join('')}</svg>`;
 const mark = (k,v,small) => k==='who' ? avatar(v) : k==='type' ? icon(v.toLowerCase()) : k==='project' ? $('#marks').content.querySelector(`[data-p="${v}"]`).innerHTML : small ? '' : steps(v);
 /* A cell changes only the fields that are on the two axes. */
 const patchOf = c => ({[ax.x]:c.dataset.x, ...(ax.y ? {[ax.y]:c.dataset.y} : {})});
@@ -419,7 +474,7 @@ function facts(t) {
 }
 function cardHTML(t) {
   return `<article class="card ${t.kind||''}" id="${t.id}">
-    <button class="grip" data-move="${t.id}" aria-label="Move ${t.id}" title="Drag, or press to choose"><svg aria-hidden="true"><use href="#grip"/></svg></button>
+    ${fixed()?'':`<button class="grip" data-move="${t.id}" aria-label="Move ${t.id}" title="Drag, or press to choose"><svg aria-hidden="true"><use href="#grip"/></svg></button>`}
     <div class="meta"><svg class="i" role="img" aria-label="${t.type}"><title>${t.type}</title><use href="#${t.type.toLowerCase()}"/></svg>${t.id}${t.size==='Major'?' <b>Major</b>':''}${/Future|Paused/.test(t.when)?` <span>${t.when}</span>`:''}<span class="who">${avatar(t.who)}${ax.x==='who'||ax.y==='who'?'':t.who}</span></div>
     <h3>${t.title}</h3>
     ${t.note?`<p class="state">${t.kind?icon(GLYPH[t.kind]):''}<span>${t.note.replace(/TT-\d+/g,'<span class="id">$&</span>')}</span></p>`:''}
@@ -436,48 +491,52 @@ function itemHTML(t) {
     ${t.acts?`<div class="act">${t.acts.map(a=>`<button data-act="${a}" data-id="${t.id}" class="${t.acts.length>1?'alt':''}">${a}</button>`).join('')}</div>`:''}
     <div class="tags">${t.size==='Major'?'<span class="major">Major</span>':''}${tag('type',icon(t.type.toLowerCase())+t.type)}${tag('project',mark('project',t.project)+t.project,'p')}${tag('stage',t.stage)}</div>
     <span class="who">${avatar(t.who)}${t.who}</span><time title="Updated">${t.date}</time>
-    <button class="more" data-move="${t.id}" aria-label="Move ${t.id}" title="Move to…">${icon('dots')}</button>
+    ${fixed()?'':`<button class="more" data-move="${t.id}" aria-label="Move ${t.id}" title="Move to…">${icon('dots')}</button>`}
   </article>`;
 }
 function renderList(seen) {
-  board.className = 'list';
+  board.className = 'list' + (fixed() ? ' fixed' : '');
   board.innerHTML = DIMS[group][1].map((v,i) => { const mine = seen.filter(t => t[group] === v), key = group + ':' + v, open = !folded.has(key), need = mine.filter(QUICK['Needs you']).length;
     return mine.length ? `<section aria-label="${v}"><h2><button class="bar" data-fold="${key}" aria-expanded="${open}" aria-controls="g${i}">${icon('chev')}${mark(group,v)}${v}<span>${mine.length}</span>${need ? `<b class="yours">${need} ${need===1?'needs':'need'} you</b>` : ''}</button></h2><div id="g${i}" ${open?'':'hidden'}>${mine.map(itemHTML).join('')}</div></section>` : ''; }).join('')
     + (seen.length ? '' : '<p class="none">No tasks match these filters.</p>');
 }
 
 function render() {
-  const seen = tasks.filter(visible), active = quick.length > 0 || Object.values(flt).some(Boolean), n = seen.length;
-  $('#shown').textContent = active ? `${n} of ${tasks.length} tasks` : `${tasks.length} tasks`;
+  const scoped = here(), seen = scoped.filter(visible), active = !!life || quick.length > 0 || Object.values(flt).some(Boolean), n = seen.length;
+  $('#scopes').innerHTML = Object.entries(SCOPES).map(([k,s]) => { const c = tasks.filter(t => t.scope === k && visible(t)).length;
+    return `<button data-scope="${k}" aria-pressed="${scope===k}" aria-label="${s.name}, ${c} ${active?'matching':'tasks'}"><span class="long">${s.name.replace('&','&amp;')}</span><span class="short">${s.short}</span><b>${c}</b></button>`; }).join('');
+  $('#shown').textContent = active ? `${n} of ${scoped.length} tasks` : `${scoped.length} tasks`;
+  $('#about').textContent = SCOPES[scope].about;
   const axis = (k,l,none) => `<label>${l}<span class="f"><select data-ax="${k}" autocomplete="off">${Object.entries(DIMS).map(([d,[name]]) =>
     `<option value="${d}" ${ax[k]===d?'selected':''}>${name}</option>`).join('')}${none?`<option value="" ${ax[k]?'':'selected'}>None</option>`:''}</select></span></label>`;
   const list = mode === 'list';
-  $('#hint').textContent = list ? 'Press the dots on a row to move its task.' : 'Drag a card, or press its handle to choose where it goes.';
+  $('#hint').textContent = fixed() ? '' : (list ? 'Press the dots on a row to move its task.' : 'Drag a card, or press its handle to choose where it goes.') + ' ';
   $('#layout').innerHTML = `<div class="views" style="margin-right:0" role="group" aria-label="Show as">${['board','list'].map(m => `<button data-mode="${m}" aria-pressed="${mode===m}">${m==='list'?'List':'Board'}</button>`).join('')}</div>`
     + (list ? `<span class="gap"></span><label>Group by<span class="f"><select id="group" autocomplete="off">${Object.entries(DIMS).map(([d,[name]]) => `<option value="${d}" ${group===d?'selected':''}>${name}</option>`).join('')}</select></span></label>`
     : `<div class="views" role="group" aria-label="Views">${Object.entries(VIEWS).map(([v,[x,y]]) =>
       `<button data-view="${v}" aria-pressed="${ax.x===x&&ax.y===y}">${v}</button>`).join('')}</div>`
     + axis('x','Columns') + `<button id="swap" aria-label="Swap columns and rows" title="Swap columns and rows" ${ax.y?'':'disabled'}>${icon('swapi')}</button>` + axis('y','Rows',true));
   const now = state(), known = saved.some(s => s.state === now);
-  $('#filters').innerHTML = Object.keys(QUICK).map(q => `<div class="chip ${quick.includes(q)?'on':''}"><button data-q="${q}" aria-pressed="${quick.includes(q)}">${q}<span>${tasks.filter(QUICK[q]).length}</span></button></div>`).join('')
+  $('#filters').innerHTML = `<div class="views life" role="group" aria-label="Status">${['',...Object.keys(LIFE)].map(l => `<button data-life="${l}" aria-pressed="${life===l}">${l||'All'}${l?`<span>${scoped.filter(LIFE[l]).length}</span>`:''}</button>`).join('')}</div>`
+    + Object.keys(QUICK).map(q => `<div class="chip ${quick.includes(q)?'on':''}"><button data-q="${q}" aria-pressed="${quick.includes(q)}">${q}<span>${scoped.filter(QUICK[q]).length}</span></button></div>`).join('')
     + saved.map((s,i) => `<div class="chip ${s.state===now?'on':''}"><button data-saved="${i}" aria-pressed="${s.state===now}">${esc(s.name)}</button><button data-drop="${i}" aria-label="Remove ${esc(s.name)}" title="Remove">${icon('x')}</button></div>`).join('')
-    + (naming ? `<form id="saveform"><input id="fname" aria-label="Name for these filters" maxlength="28" autocomplete="off" value="${esc([...quick,...Object.values(flt).filter(Boolean)].join(', ').slice(0,28))}"><button class="txt">Save</button></form>`
+    + (naming ? `<form id="saveform"><input id="fname" aria-label="Name for these filters" maxlength="28" autocomplete="off" value="${esc([...(life?[life]:[]),...quick,...Object.values(flt).filter(Boolean)].join(', ').slice(0,28))}"><button class="txt">Save</button></form>`
       : active && !known ? '<button class="txt" id="save">Save filters</button>' : '')
     + (active ? '<button class="txt" id="reset">Reset</button>' : '') + '<span class="gap"></span>'
     + Object.entries(FILTERS).map(([k,[all,vals]]) =>
     `<div class="f ${flt[k]?'on':''}"><select data-f="${k}" aria-label="${LABEL[k]}" autocomplete="off"><option value="">${all}</option>${vals.map(v =>
-      `<option ${flt[k]===v?'selected':''} value="${v}">${v} (${tasks.filter(t=>t[k]===v).length})</option>`).join('')}</select></div>`).join('');
+      `<option ${flt[k]===v?'selected':''} value="${v}">${v} (${scoped.filter(t=>t[k]===v).length})</option>`).join('')}</select></div>`).join('');
   const need = tasks.filter(t => t.kind === 'alert' || t.kind === 'ask').sort((a,b) => (b.kind === 'alert') - (a.kind === 'alert'));
   $('#needs').className = 'needs' + (need.length ? '' : ' clear');
   $('#needs').innerHTML = need.length
     ? `<h2>Needs you <span>${need.length}</span></h2>` + need.map(t => `<button data-go="${t.id}" aria-label="${t.id} ${t.title}"><span style="color:var(--${t.kind==='alert'?'red':'amber-ink'})">${icon(GLYPH[t.kind])}</span><span>${t.id}<small>${t.title}</small></span></button>`).join('')
     : '<p>Nothing needs you now.</p>';
-  const team = (h, names) => `<section><h2>${h}</h2>${names.map(w => `<button data-who="${w}" aria-pressed="${flt.who===w}">${avatar(w)}${w}<span>${tasks.filter(t=>t.who===w).length}</span></button>`).join('')}</section>`;
+  const team = (h, names) => `<section><h2>${h}</h2>${names.map(w => `<button data-who="${w}" aria-pressed="${flt.who===w}">${avatar(w)}${w}<span>${scoped.filter(t=>t.who===w).length}</span></button>`).join('')}</section>`;
   $('#teamlist').innerHTML = team('People', PEOPLE) + team('Agents', AGENTS);
   const x = board.scrollLeft;
   if (list) return renderList(seen);
-  const cols = DIMS[ax.x][1], rows = ax.y ? DIMS[ax.y][1].filter(v => !active || seen.some(t => t[ax.y] === v)) : [''];
-  board.className = 'board' + (ax.y ? '' : ' flat') + (cols.length > 4 ? ' wide' : '');
+  const cols = DIMS[ax.x][1], rows = ax.y ? DIMS[ax.y][1].filter(v => !active && !fixed() || seen.some(t => t[ax.y] === v)) : [''];
+  board.className = 'board' + (ax.y ? '' : ' flat') + (fixed() ? ' fixed' : '') + (cols.length > 4 ? ' wide' : '');
   board.style.setProperty('--n', cols.length);
   board.innerHTML = `<div class="row stages">${ax.y?`<div>${DIMS[ax.y][0]}</div>`:''}${cols.map(v=>`<div>${mark(ax.x,v,true)}${v}<span>${seen.filter(t=>t[ax.x]===v).length}</span></div>`).join('')}</div>`
     + rows.map(v => { const mine = ax.y ? seen.filter(t=>t[ax.y]===v) : seen, c = mine.length;
@@ -496,19 +555,20 @@ function say(text, canUndo) {
 function land(id, focus) {
   const c = cardOf(id); if (!c) return;
   c.classList.add('landed');
-  if (focus) { c.querySelector('[data-move]').focus({preventScroll:true}); c.scrollIntoView({block:'nearest', inline:'nearest'}); }
+  if (focus) { const f = c.querySelector('[data-move]') || c; if (f === c) c.tabIndex = -1; f.focus({preventScroll:true}); c.scrollIntoView({block:'nearest', inline:'nearest'}); }
 }
-const save = () => { undo = JSON.stringify({tasks, state:state()}); };
+const save = () => { undo = JSON.stringify({tasks, state:state(), scope}); };
 
 function move(id, patch, before, focus) {
   const t = find(id), o = outcome(t, patch), stage = patch.stage || t.stage;
+  if (t.scope !== 'work') return;
   if (o.no) return say(`${id} stays in ${t.stage}. ${o.text}: ${o.more}`);
   save();
   const same = inCell(t, patch);
   if (t.kind === 'ok' && stage !== 'Done') Object.assign(t, {kind:'', note:`Reopened after ${t.rev}`});
   if (id === 'TT-224') t.note = stage === 'Review' ? '7c9a3d is in review' : '7c9a3d is ready for review';
   if (id === 'TT-212' && t.kind === 'wait' && patch.who && !isBot(patch.who)) Object.assign(t, {kind:'', note:`Handed to ${patch.who}`});
-  Object.assign(t, patch);
+  Object.assign(t, patch, same ? {} : {date:'Dec 28'});
   tasks.splice(tasks.indexOf(t), 1);
   tasks.splice(before ? tasks.findIndex(x => x.id === before) : tasks.length, 0, t);
   render(); land(id, focus);
@@ -519,7 +579,7 @@ function move(id, patch, before, focus) {
 let d = null, skipClick = false;
 board.addEventListener('pointerdown', e => {
   const card = e.target.closest('.card'); skipClick = false;
-  if (!card || e.button || d || !e.isPrimary) return;
+  if (!card || fixed() || e.button || d || !e.isPrimary) return;
   const grip = e.target.closest('.grip');
   if (e.target.closest('button') && !grip || e.pointerType === 'touch' && !grip) return;
   d = {id:card.id, card, x0:e.clientX, y0:e.clientY, x:e.clientX, y:e.clientY, pid:e.pointerId};
@@ -579,7 +639,7 @@ addEventListener('pointercancel', () => drop(false));
 addEventListener('keydown', e => { if (e.key === 'Escape' && d) { e.preventDefault(); drop(false); } });
 
 /* Move to: the same choices for keyboard and touch. */
-const peersOf = t => tasks.filter(x => visible(x) && (mode === 'list' ? x[group] === t[group] : x[ax.x] === t[ax.x] && (!ax.y || x[ax.y] === t[ax.y])));
+const peersOf = t => here().filter(x => visible(x) && (mode === 'list' ? x[group] === t[group] : x[ax.x] === t[ax.x] && (!ax.y || x[ax.y] === t[ax.y])));
 function openMove(id, row) {
   const ax = axes(), t = find(id), y = ax.y && (row || t[ax.y]), peers = peersOf(t), i = peers.indexOf(t);
   dlg.dataset.id = id;
@@ -613,8 +673,10 @@ document.addEventListener('change', e => {
   const k = e.target.dataset.f; if (k) { setFilter(k, e.target.value); $(`[data-f="${k}"]`).focus(); } });
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || skipClick || dlg.contains(b)) return;
-  const {mode:md, fold:fd, move:mv, act, id, go, who, view, q, saved:sv, drop:dr} = b.dataset;
-  if (md) { mode = md; render(); $(`[data-mode="${md}"]`).focus(); }
+  const {scope:sc, life:lf, mode:md, fold:fd, move:mv, act, id, go, who, view, q, saved:sv, drop:dr} = b.dataset;
+  if (sc) { scope = sc; board.scrollLeft = 0; render(); $(`[data-scope="${sc}"]`).focus(); }
+  else if (lf !== undefined) { life = lf; naming = false; render(); $(`[data-life="${lf}"]`).focus(); }
+  else if (md) { mode = md; render(); $(`[data-mode="${md}"]`).focus(); }
   else if (fd) { folded.has(fd) ? folded.delete(fd) : folded.add(fd); render(); $(`[data-fold="${fd}"]`).focus(); }
   else if (view) { setAxes(...VIEWS[view]); $(`[data-view="${view}"]`).focus(); }
   else if (b.id === 'swap') { setAxes(ax.y, ax.x); $('#swap').focus(); }
@@ -626,17 +688,20 @@ document.addEventListener('click', e => {
   else if (b.id === 'reset') { clear(); render(); $('#filters button').focus(); }
   else if (who) { setFilter('who', flt.who === who ? '' : who); $(`[data-who="${who}"]`).focus(); }
   else if (go) {
-    if (!visible(find(go))) { save(); clear(); render(); say('Filters were reset to show this task.', true); }
+    const g = find(go), hid = !visible(g), away = g.scope !== scope;
+    if (hid || away) { save(); if (hid) clear(); scope = g.scope; render();
+      say([away ? `Now in ${esc(SCOPES[scope].name)}.` : '', hid ? 'Filters were reset to show this task.' : ''].join(' ').trim(), true); }
     if (mode === 'list' && folded.delete(group + ':' + find(go)[group])) render();
     cardOf(go).scrollIntoView({block:'center', inline:'start'}); land(go, true);
   }
   else if (act) {
     save(); const t = find(id); delete t.acts;
     if (id === 'TT-218') { Object.assign(t, {kind:'wait', note:'Retrying 14 exports'}); say('Retry shown as an example. Nothing was sent.', true); }
+    else if (id === 'TT-189') { Object.assign(t, {kind:'wait', note:`${act}. Waiting for the installer`}); say(`Answered ${act}. It stays Blocked until the installer reports. Nothing was sent.`, true); }
     else { Object.assign(t, {kind:'', note:`Answered: ${act}`}); Object.assign(find('TT-227'), {kind:'', note:`Ready to start, keep ${act}`}); say(`Answered ${act}. TT-227 can start. Nothing was sent.`, true); }
     render(); land(id, true);
   }
-  else if ('undo' in b.dataset && undo) { const u = JSON.parse(undo); tasks = u.tasks; applyState(u.state); undo = null; render(); say('Undone.'); }
+  else if ('undo' in b.dataset && undo) { const u = JSON.parse(undo); tasks = u.tasks; scope = u.scope; applyState(u.state); undo = null; render(); say('Undone.'); }
 });
 document.addEventListener('submit', e => { if (e.target.id !== 'saveform') return; e.preventDefault();
   const name = $('#fname').value.trim(); if (!name) return $('#fname').focus();

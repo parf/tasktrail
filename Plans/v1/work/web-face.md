@@ -102,6 +102,30 @@ before confirmation, the screen warns that both workers may be active.
 
 ### S7. The board
 
+**Choose a view.** The fast switcher selects a set of items. The same selection is available as a board
+or grouped list. The proposed filter meanings below apply within the selected view.
+
+| View | New | Active | Recently done |
+|---|---|---|---|
+| Ideas & Planning | Proposed ideas | Ideas being explored or planned | Decisions reached, including a decision to stop without writing code |
+| Work to be done | Work awaiting a start | Work under way, in review or waiting on a dependency | Completed work, whether or not installation is needed |
+| Deployment Statuses | Pending installs | Installs under way, blocked or awaiting verification | Verified deployments |
+
+Start with **All** in the selected view. Offer **New**, **Active** and **Recently done** in one tap.
+For the trial, New covers the first stage regardless of age. Active covers the intermediate stages,
+including blocked items. Recently done covers the last seven days of completions. A later comment does
+not extend that period. Reopening removes an item from Recently done. All includes older results.
+
+An idea may end with a decision alone. When work follows, link to it from the decision. Where one part
+is complete and awaiting installation while another part needs work, show the install follow-up in
+Deployment Statuses and only the unfinished part as active work. Link each follow-up to its source and
+show the next view on handoff. Finishing one part never marks the entire task deployed.
+
+Keep filters through view changes, show matching and total counts for the selected view and offer a reset.
+“Needs you” covers all three views within the caller's access. A shortcut reveals the request in its own
+view even when filters hide it. Let the person return to the previous selection.
+
+**Choose a layout.** Projects, People and Triage are board presets within a view.
 The default board uses stage columns and project rows. The sidebar keeps “Needs you” above the people
 and agents. Each assignee has the same portrait or robot mark on cards and in the sidebar. On a phone,
 keep the attention shortcut in reach while leaving room for a full card.
@@ -110,9 +134,9 @@ Choose X (columns) and Y (rows) independently from the available tags and fields
 and change Y from project to assignee to see who holds the work. Swapping axes changes only the view.
 An empty column hides until a task lands in it or a drag exposes an allowed destination.
 
-Offer a fast switcher for common layouts. Proposed starting views are Projects (stage by project),
-People (stage by assignee) and Triage (stage by type). One tap applies the axes while keeping the active
-filters. A manual axis change should never leave a preset highlighted if the axes no longer match it.
+Projects, People and Triage keep stage on X and group rows by project, assignee or type respectively.
+One tap applies the axes and keeps the filters. A manual axis change clears the preset highlight
+if the axes no longer match it.
 
 Keep frequent [filters](../brainstorm/ideas.md#fast-filters) one tap away. Include project, assignee, size,
 type and time. Save a combination such as “Major bugs” as a named quick filter. Applying it changes
@@ -167,7 +191,7 @@ Each deliverable is useful by itself and ends when its acceptance checks pass. T
 | W5 | Checkboxes with short history | S5 | checkbox actions and history |
 | W6 | Assignment states, overdue notice, stop request | S6 | assign, stop request, queue and acceptance states |
 | W7 | Other kinds in my list, "pointless", "not enough", standing rules | S1, S2 | those actions |
-| W8 | Board and grouped list with shared quick filters, presets, axis selectors, reordering and drag and drop | S7 | board, saved filters, permitted moves, consequences, move action |
+| W8 | Planning, work and deployment views with board and grouped list layouts, shared filters and drag and drop | S7 | view membership, completion times, saved filters, permitted moves, consequences, move action |
 | W9 | Sign-off, review and test screens | S8 | review actions, revision of a task |
 | W10 | Contradiction screen | S9 | view "contradiction" |
 
@@ -193,7 +217,7 @@ A view is a finished answer to a person's question. The core computes it for the
 | task | current statement, roles, who answers now and since when, what it waits for, both times, relations, checkboxes |
 | trail | entries with author, way of access and time, which are collapsed, what changed since a given time, which can be undone |
 | checkbox history | the last entry, and the full list on request |
-| board and grouped list | axes, grouping choices, ordered tasks, group and attention counts, active and saved filters, empty columns, hidden counts, permitted destinations and consequences |
+| board and grouped list | selected view, available filters and counts, axes, grouping choices, ordered items, attention across views, active and saved filters, empty columns, permitted destinations and consequences |
 | assignment | queue, acknowledgement and acceptance states, the agent asked, the time waited, stop states |
 | contradiction | both sentences with sources, the step of parting, the work done, the ways out, the recommended one |
 
@@ -259,7 +283,9 @@ The following checks cover individual scenarios.
 - **S6.** "Queued", "acknowledged" and "accepted" are shown as different states. So are "stop requested" and "stop
   confirmed". No screen uses the word recall.
 - **S7.** An empty column is absent and returns live when a task lands in it. The count of left-out tasks is shown.
-- **S7.** Save a filter, switch through the preset views, swap axes and reapply it. The same task IDs match.
+- **S7.** Finish planning without creating a coding task. An install awaiting release appears under Deployment
+  Statuses only. Verify the install and check that Recently done uses the verification time.
+- **S7.** Save a filter, switch through the board layouts, swap axes and reapply it. The same task IDs match.
   Changing the view triggers no handoffs or workflow transitions. A task in two project rows counts once.
 - **S7.** Switch to List, collapse a group with a pending question and follow the question from “Needs you”.
   The row comes into view. Regroup by assignee and return to Board. The filters and original axes survive.
@@ -284,6 +310,7 @@ after the owner authorizes it and a privacy review passes.
 
 ## Open
 
+- How long should Recently done cover? The demo uses seven days.
 - Which checkbox statuses does a person see beyond open and closed?
 - Are `when` and `size` the person's own, or common to everybody on the task? The answer changes the board.
 - Does one web face serve all projects, or one per team with a common view?

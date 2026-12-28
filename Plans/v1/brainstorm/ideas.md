@@ -334,12 +334,22 @@ kept privately, in `private/brainstorm/owner-words.md`.
   Linear is not flexible enough for this; that is why the owner wants to move part of the work here.
 - 👾 So the person's own dimensions are tags with states too, for example `when`: now, near future, future, paused.
 - 👤 The person chooses what goes on the X axis (columns) and the Y axis (rows).
-- 👤 Likely direction — provide several ready-made views with a fast switcher.
+- 👤 Provide a fast switcher for three conceptual views.
+
+| 👤 View | What belongs here |
+|---|---|
+| Ideas & Planning | Ideas and plans before any code. Some may never lead to code. |
+| Work to be done | Work to carry out. Exclude pending installs. |
+| Deployment Statuses | Track deployments separately. |
+
+- 👾 A planning decision can finish without creating an implementation task. If work proceeds, link it to
+  the decision. If only installation remains, track that follow-up in Deployment Statuses.
+- 👾 Choose the view first, then use a board or a grouped list for the same selection.
 - 👤 Include a conventional compact task list with groups, as in the owner's example.
 - 👾 Start with collapsible groups by stage. Keep the same tasks and filters when switching between the
   board and the list. A closed group still says how many tasks need a decision.
-- 👾 Start with Projects, People and Triage. Each keeps stage on X and changes Y to project, assignee or type.
-  Keep the active quick filters when switching between these views.
+- 👾 Offer Projects, People and Triage as board layouts. Each keeps stage on X and changes Y to project,
+  assignee or type. Keep the active quick filters when switching layouts.
 - 👾 Start with stage across and project down. Swap axes without changing the tasks or their order within a group.
 - 👤 A column with nothing in it is not shown, and comes back when a task lands in it. On the owner's board Needs More
   Work, In Review and QA were away because he had dealt with everything.
@@ -348,6 +358,10 @@ kept privately, in `private/brainstorm/owner-words.md`.
 
 ### Fast filters
 
+- 👤 Offer New, Active and RecentlyDone filters.
+- 👾 Apply the filter within the chosen view. A finished implementation and its pending install have
+  different outcomes. Only a verified deployment counts as recently done in Deployment Statuses.
+- 👾 Try seven days from completion for RecentlyDone. Editing a comment does not restart the clock.
 - 👤 Provide many fast filters, including custom ones. The first three groups are below.
 
 | 👤 Tag | Values |
