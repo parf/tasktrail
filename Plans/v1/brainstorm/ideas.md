@@ -58,6 +58,40 @@ kept privately, in `private/brainstorm/owner-words.md`.
 - 👾 A task always has someone responsible; the giver answers for it until the receiver accepts.
 - 👾 The system itself notices that a task is stuck; nobody has to report it.
 
+### Checkboxes inside a task
+
+- 👤 Each checkbox keeps its ID. If it has none, tasktrail assigns one. You can open, close or reopen the item
+  and give it other statuses.
+- 👤 You can move the item to a subtask. The checkbox stays in place as a link and shows the subtask's status
+  automatically.
+- 👤 Every action goes into the checkbox's audit trail. Hover over the checkbox to load and show its history on demand.
+- 👾 On a phone, tap for the same history. Show who did what and when.
+- 👾 Editing the wording or moving the line preserves the ID. A checkbox ID adds no level to the
+  [task number](#numbers). After conversion, the old ID still leads to the subtask and its earlier history.
+- 👾 The linked checkbox and the subtask count as one piece of work. Closing or reopening it from either place
+  changes the same status.
+- 👾 If someone ticks the checkbox while another worker is doing the subtask, notify that worker immediately.
+  Closing the item does not confirm that the worker has stopped.
+
+### Assigning work over agent-bus
+
+- 👤 A manager (person or AI) can assign a task, a subtask or a single checkbox directly to an agent on
+  agent-bus (AB). The checkbox can stay inside the task.
+- 👤 One tasktrail MCP call is enough. Tasktrail sends the assignment to the worker over AB. The manager makes
+  no separate bus calls.
+- 👤 If the agent does not respond, tasktrail alerts the setter so the assignment cannot disappear unnoticed.
+- 👤 Each AB Message ID belongs in the audit trail of the task, subtask or checkbox the message concerns.
+- 👾 Delivery and acceptance are separate. The giver remains responsible for that item until the worker accepts.
+  Accepting one checkbox leaves responsibility for the parent task unchanged.
+- 👾 Report a known delivery failure immediately. Otherwise alert the setter when acceptance or a promised update
+  is overdue. Show which item is stuck, who was asked, how long it has waited and what it blocks.
+- 👾 Keep the sender, recipient, time and action alongside each message ID. Reassignment preserves earlier IDs.
+  A late reply stays with the original assignment.
+- 👤 Open question for AB — could the sender recall a message by its AB Message ID?
+- 👾 Before delivery, recall would withdraw the message. After delivery, it would ask the worker to stop.
+  Show what the worker finished and whether they confirmed the stop. Warn the setter if they try to reassign
+  the item while the first worker may still be working.
+
 ### People on a task
 
 - 👤 Many people can be attached to a task, and there is always one who answers for it now.
@@ -111,6 +145,11 @@ kept privately, in `private/brainstorm/owner-words.md`.
 ### Workers
 
 - 👤 Workers take tasks and add their progress to them.
+- 👤 An agent can report which Git revision completes a task, for example `done in XXXX`.
+- 👤 This makes it easy for another agent to review the work.
+- 👾 Include the task and that exact revision in the review request so the reviewer can compare the change
+  with what was asked for, even if the branch has moved on.
+- 👾 If there was nothing to commit, say so in the completion report and point the reviewer to the result.
 - 👤 A worker can postpone a task for a while.
 - 👤 Or start reviews and tests in parallel, each for a specific commit.
 - 👾 So the worker can go on meanwhile, and a result says which commit it is about.
@@ -365,7 +404,9 @@ Looked at on 2026-12-23: the configuration of team RLM (statuses, projects, labe
 - 👤 Much of the work is done by backend AI systems: automatic testing, review and so on.
 - 👤 Agents talk formally instead of in free text, over agent-bus.
 - 👤 A task is handed to a cloud, where it gets done. When input or a review from the person is needed, it can be had.
-- 👾 An agent says what is needed, not who should do it.
+- 👾 When the manager has not [named a worker](#assigning-work-over-agent-bus), the cloud chooses one based on
+  the kind of work needed.
+- 👾 A worker who needs help mid-task describes the work needed and leaves the choice of colleague to the cloud.
 - 👾 The person is one of the executors in the cloud.
 
 ## 6. Advice of the experts
@@ -392,7 +433,8 @@ Looked at on 2026-12-23: the configuration of team RLM (statuses, projects, labe
 
 ## 7. Ways of access
 
-- 👤 Four: a cli tool, a web face, mcp, agent-bus.
+- 👤 Four ways in are the CLI, the web interface, MCP and agent-bus.
+- 👤 Tasktrail serves MCP over HTTP(S).
 - 👤 Messengers and email come through agent-bus, which has a system of events.
 - 👤 Git is a way of access too.
 - 👤 So are outside task systems, ideally by agent-bus logic.
@@ -405,20 +447,25 @@ Looked at on 2026-12-23: the configuration of team RLM (statuses, projects, labe
 - 👾 The bus forwards a match once, with no retry and no replay of what came earlier. "Nothing gets lost" then needs a
   catch-up on our side: after a gap, read the source again.
 - 👾 One set of actions (create, hand over, ask, answer, change a state, split) behind every way of access.
-- 👾 What has an addressee (handoff, question, notice) goes over the bus; reading and changing state goes through cli
-  and mcp, which are one thing in two wrappings.
+- 👾 A manager can start a [handoff](#assigning-work-over-agent-bus) from the CLI, web or MCP. Tasktrail delivers
+  handoffs, questions and notices over the bus.
 - 👾 The trail records who did each action and through which way.
 - 👾 A messenger is not a protocol of its own, but for most people it is the only face they see, so how a question
   looks there is designed, not left to the channel.
 
 ## Together
 
-A big task comes from a people's system, or starts here, and is broken into components. A component is a set of tags with states. A transition starts automation. Automation hands the work to the cloud. The cloud's
-result makes the next transition. The person appears only where only they can decide. When all components are done,
-the people's system is told, if the task has one.
+A big task comes from a system people use or starts here. Its components can be as small as a checkbox. Tags
+describe their states. A transition starts automation. Tasktrail sends work to a named agent or lets the cloud
+choose a worker. The worker's result triggers the next transition. Agents involve people only for decisions
+that people alone can make. When all components are done, tasktrail reports back to the originating system,
+if there is one.
 
 ## Still to discuss
 
+- Who can accept an assignment on behalf of a team?
+- If AB supports message recall, should the sender have to give a reason?
+- Which checkbox statuses should people see beyond open and closed?
 - For a task that is in both systems: which side decides its status when they differ?
 - Who breaks a big task into components, and how small is too small?
 - When all components are done, does the system close the big task itself, or does the person?
