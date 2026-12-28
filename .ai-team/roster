@@ -1,3 +1,11 @@
-# role    account   description
-fable     fable     tasktrail expert (Fable) — product and people: advice, no implementation
-astra     astra     tasktrail expert (Astra) — systems and failure cases: advice, no implementation
+# Role    Account   Description. Check ai-usage again before assigning work.
+ceo       claude-1  Tasktrail owner contact, priorities and product decisions
+cto       claude-3  Tasktrail technical lead, assignments, usage and integration
+w1        claude-4  Tasktrail core, shared contracts and task rules
+w2        claude-3  Tasktrail agent-bus client, channels and #ai integration
+w3        claude-5  Tasktrail storage, audit trail and recovery
+w4        glm       Tasktrail independent Web Face and phone interaction
+qa        glm       Tasktrail acceptance tests, concurrent answers and recovery
+review    codex-2   Tasktrail independent read-only review of an exact revision
+fable     fable     Tasktrail expert in product and people, plans and reviews only
+astra     astra     Tasktrail systems expert, plans and reviews only

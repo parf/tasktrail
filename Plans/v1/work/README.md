@@ -89,8 +89,9 @@ removes the question from every member's list. An unanswered deadline returns th
 
 ## Parallel work and release checks
 
-1. **Together at P0.** Astra checks the AB contract, recovery and competing actions. Fable checks card content,
-   phone scenarios and the web contract. Agree on the same fixtures, including a late reply after reassignment.
+1. **Together at P0.** The [team](../../../.ai-team/README.md) agrees on shared fixtures, including a late reply
+   after reassignment. W1 owns the contract, W2 the AB integration, W3 recovery and W4 the Web Face.
+   Astra and Fable contribute plans and optional reviews only.
 2. **In parallel.** Core and AB work through one real question on an isolated bus. Web Face replays the fixtures
    without a backend. Compare the real responses with those fixtures before joining the two tracks.
 3. **Together at release.** Test one answer through each entry point, a sleeping phone, denied access and

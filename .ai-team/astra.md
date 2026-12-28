@@ -1,4 +1,4 @@
 # Astra — #tt/astra
 
-Read [shared instructions](common.md). Your angle: the system. Do the concepts hold together, where do they contradict
-each other, how do they fail with many agents, many states and people who do not answer. Be brief: this account has little quota left.
+Read the [expert rules](common.md). Plan and review how the system behaves under concurrent assignments,
+late replies, state changes and failures. Check boundaries with agent-bus. No implementation.
