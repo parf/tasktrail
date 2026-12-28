@@ -333,7 +333,14 @@ kept privately, in `private/brainstorm/owner-words.md`.
 - 👤 The owner already uses many statuses, and Linear projects as extra dimensions, though they are not really projects.
   Linear is not flexible enough for this; that is why the owner wants to move part of the work here.
 - 👾 So the person's own dimensions are tags with states too, for example `when`: now, near future, future, paused.
-- 👾 A board has two free axes: columns by one tag, rows by another, as on the owner's board (status by project).
+- 👤 The person chooses what goes on the X axis (columns) and the Y axis (rows).
+- 👤 Likely direction — provide several ready-made views with a fast switcher.
+- 👤 Include a conventional compact task list with groups, as in the owner's example.
+- 👾 Start with collapsible groups by stage. Keep the same tasks and filters when switching between the
+  board and the list. A closed group still says how many tasks need a decision.
+- 👾 Start with Projects, People and Triage. Each keeps stage on X and changes Y to project, assignee or type.
+  Keep the active quick filters when switching between these views.
+- 👾 Start with stage across and project down. Swap axes without changing the tasks or their order within a group.
 - 👤 A column with nothing in it is not shown, and comes back when a task lands in it. On the owner's board Needs More
   Work, In Review and QA were away because he had dealt with everything.
 - 👾 Those are the columns where a task waits for the person, so "empty" means "nothing is asked of me", and the view
@@ -341,7 +348,7 @@ kept privately, in `private/brainstorm/owner-words.md`.
 
 ### Fast filters
 
-- 👤 Three groups of tags, each a fast filter:
+- 👤 Provide many fast filters, including custom ones. The first three groups are below.
 
 | 👤 Tag | Values |
 |---|---|
@@ -352,6 +359,7 @@ kept privately, in `private/brainstorm/owner-words.md`.
 - 👤 Empty is the default and means the most common value.
 - 👤 Agents fill in what they can, especially the tags of a request that came from Slack.
 - 👾 A fast filter is one tap above the board, not a query builder.
+- 👾 Give a combination of filters a name and reuse it in one tap. Changing axes keeps the filter active.
 - 👾 "Not sorted yet" is therefore a state of its own, not an empty tag.
 - 👾 major is the person's word and stands above the computed impact; it is also what earns a short number.
 - 👾 Open: are `when` and `size` the person's own (another person sees their own values) or common to all on the task?

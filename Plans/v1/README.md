@@ -6,7 +6,7 @@ The Web Face ships separately. Storage and frontend tooling remain open.
 - [Work plan](work/README.md) with subsystem boundaries, dependencies and release checks
 - [Agent-bus capabilities](work/agent-bus.md) including the Rust client, `#ai` and open integration questions
 - [Web Face](work/web-face.md) with phone scenarios, the shared contract and an independent release sequence
-- [Kanban design choices](designs/README.md) with three offline HTML studies for the owner to compare
+- [Kanban and grouped list](designs/README.md) with an [offline HTML demo](designs/board.html)
 
 - [Presentation](https://tasktrail.dev/deck/): the intention in 14 slides, sources in `presentation-en/`
 - [Main ideas](brainstorm/ideas.md) and what is still to discuss

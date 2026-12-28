@@ -3,8 +3,8 @@
 One workstream of the [work plan](README.md). It is built and shipped by itself, behind one contract with the core.
 The ideas it serves are in [ideas.md](../brainstorm/ideas.md).
 
-**Design first.** Compare the [three Kanban studies](../designs/README.md) before starting Web Face
-implementation, including W0. The owner chooses the direction. These HTML documents are visual references.
+**Design chosen on 2026-12-28.** Use the [combined board](../designs/README.md) as the visual reference.
+Keep B's light project rows and stage columns, A's sidebar with “Needs you” and C's human and agent avatars.
 
 ## What it is for
 
@@ -102,15 +102,39 @@ before confirmation, the screen warns that both workers may be active.
 
 ### S7. The board
 
-The same tasks are laid out by any tag, with columns by one tag and rows by another
-([Views](../brainstorm/ideas.md#views)). An empty column is not shown and comes back when a task lands in it. Fast
-filters sit one tap above the board ([Fast filters](../brainstorm/ideas.md#fast-filters)). The view says how many
-tasks it leaves out. Project, assignee, size, type and time filters stay close to the board.
+The default board uses stage columns and project rows. The sidebar keeps “Needs you” above the people
+and agents. Each assignee has the same portrait or robot mark on cards and in the sidebar. On a phone,
+keep the attention shortcut in reach while leaving room for a full card.
+
+Choose X (columns) and Y (rows) independently from the available tags and fields. For example, keep stage on X
+and change Y from project to assignee to see who holds the work. Swapping axes changes only the view.
+An empty column hides until a task lands in it or a drag exposes an allowed destination.
+
+Offer a fast switcher for common layouts. Proposed starting views are Projects (stage by project),
+People (stage by assignee) and Triage (stage by type). One tap applies the axes while keeping the active
+filters. A manual axis change should never leave a preset highlighted if the axes no longer match it.
+
+Keep frequent [filters](../brainstorm/ideas.md#fast-filters) one tap away. Include project, assignee, size,
+type and time. Save a combination such as “Major bugs” as a named quick filter. Applying it changes
+the matching tasks and preserves the axes. Clearing the current filters keeps saved choices. Removing a saved
+filter leaves all tasks untouched. Keep “Needs you” reachable even when the matching list is empty.
+Show how many distinct tasks the filters hide.
+
+**Grouped list.** Switch between Board and List without losing active filters or the task in focus.
+List starts grouped by stage. The person can group by project, assignee or type instead. Each layout
+remembers its own settings. Changing the list grouping leaves both board axes intact.
+
+Use a compact row with status, task ID and title on the left, then tags, assignee and date. Keep the
+title readable on a phone. A group header folds or expands the rows and always shows the matching count
+and how many need a decision. Folding changes no totals. A “Needs you” shortcut reveals the task even
+inside a collapsed group. Rows offer the same **Move to** action as cards.
 
 Drag a card to reorder within a column or move it between columns. Keep the source position visible,
 show the insertion point and preview the effect before release. A normally hidden empty column becomes
 a drop target when permitted. In a two-axis view, name both changes if a move crosses a row and a column.
-Show why a destination is unavailable. Provide a keyboard and touch **Move to** action with the same choices.
+Show why a destination is unavailable. With assignees on X, crossing a column proposes a handoff. With stage
+on X, it proposes a stage change. Moving across a project boundary must preserve unrelated memberships.
+Provide a keyboard and touch **Move to** action with the same choices.
 
 On release, send one move with the current card version and destination. A protected transition still
 requires its usual confirmation. On refusal or a concurrent edit, show the authoritative position and reason.
@@ -143,7 +167,7 @@ Each deliverable is useful by itself and ends when its acceptance checks pass. T
 | W5 | Checkboxes with short history | S5 | checkbox actions and history |
 | W6 | Assignment states, overdue notice, stop request | S6 | assign, stop request, queue and acceptance states |
 | W7 | Other kinds in my list, "pointless", "not enough", standing rules | S1, S2 | those actions |
-| W8 | Board with two axes, filters, reordering and drag and drop | S7 | board, permitted moves, consequences, move action |
+| W8 | Board and grouped list with shared quick filters, presets, axis selectors, reordering and drag and drop | S7 | board, saved filters, permitted moves, consequences, move action |
 | W9 | Sign-off, review and test screens | S8 | review actions, revision of a task |
 | W10 | Contradiction screen | S9 | view "contradiction" |
 
@@ -169,11 +193,14 @@ A view is a finished answer to a person's question. The core computes it for the
 | task | current statement, roles, who answers now and since when, what it waits for, both times, relations, checkboxes |
 | trail | entries with author, way of access and time, which are collapsed, what changed since a given time, which can be undone |
 | checkbox history | the last entry, and the full list on request |
-| board | ordered cells for two tags, filters, empty columns, hidden counts, permitted destinations and consequences |
+| board and grouped list | axes, grouping choices, ordered tasks, group and attention counts, active and saved filters, empty columns, hidden counts, permitted destinations and consequences |
 | assignment | queue, acknowledgement and acceptance states, the agent asked, the time waited, stop states |
 | contradiction | both sentences with sources, the step of parting, the work done, the ways out, the recommended one |
 
 Each item carries its stable ID and URL. A link from a messenger opens exactly that item.
+
+Switching views, changing axes and applying filters are board queries. They never change a task or trigger
+automation. Only an explicit move can change the fields represented by the destination cell.
 
 ### Actions
 
@@ -185,6 +212,7 @@ do it and answers with the new state of what changed.
 - approve, sign off, return a review or a test with a result
 - open, close or reopen a checkbox, move it to a subtask
 - assign to a named agent or to the cloud, reassign, request a stop
+- save or remove a personal quick filter
 - reorder a card or move it to an allowed destination
 - change a state or a tag, postpone until a time or an event
 - undo a reversible automatic edit, expand or collapse comments
@@ -231,6 +259,10 @@ The following checks cover individual scenarios.
 - **S6.** "Queued", "acknowledged" and "accepted" are shown as different states. So are "stop requested" and "stop
   confirmed". No screen uses the word recall.
 - **S7.** An empty column is absent and returns live when a task lands in it. The count of left-out tasks is shown.
+- **S7.** Save a filter, switch through the preset views, swap axes and reapply it. The same task IDs match.
+  Changing the view triggers no handoffs or workflow transitions. A task in two project rows counts once.
+- **S7.** Switch to List, collapse a group with a pending question and follow the question from “Needs you”.
+  The row comes into view. Regroup by assignee and return to Board. The filters and original axes survive.
 - **S7.** Reorder a filtered list, move into an empty stage and cancel a drag. Hidden cards keep their relative order.
   Verify the same result with touch and keyboard. A refused move cannot start automation.
 - **S8.** The review screen names the revision. A return with no result is impossible.

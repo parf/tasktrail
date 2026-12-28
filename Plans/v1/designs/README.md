@@ -1,18 +1,40 @@
-# Which board makes the next action easiest to find?
+# Tasktrail board and grouped list
+
+**Approved on 2026-12-28.** Keep the light project rows and stage columns of B · Lanes. Add A · Focus's
+sidebar with “Needs you” and C · Night's distinct human portraits and agent avatars. The dark background
+belongs to the original Night study.
+
+Download [board.html](board.html) and open it in a browser. The demo uses 12 fictional tasks and works
+offline. Reloading restores the sample data and clears saved filters. No agent receives a message.
+
+## Try the view switcher
+
+1. In **Projects**, filter by **Major** and **Feature**. Save that combination as “Major features”.
+2. Switch to **People** to see who owns the work, then **Triage** to group by type. Both views should
+   still show TT-224 and TT-219. The two requests in **Needs you** stay within reach.
+3. Swap X and Y. Clear the filters, then select “Major features” again. The same two tasks return and
+   the axes stay where you put them.
+
+Views control the layout. Quick filters control which tasks appear. Neither changes a task.
+**Columns** and **Rows** offer stage, project, assignee and type. Choose **None** for rows to get a
+single lane. The demo keeps empty columns visible as drop targets. The planned board hides them until needed.
+
+## Try the grouped list
+
+With filters cleared, switch to **List**. Collapse **In progress** and follow **TT-221** from **Needs you**.
+Change the grouping to **Assignee**, then return to **Board**. The board keeps its previous axes.
+
+## Original studies
 
 Open [index.html](index.html) locally. Choose A, B or C in the top bar. Each study shows 12 fictional tasks.
 Six titles recur, including TT-224. Other tasks, positions and assignees vary with the example.
-Compare them at desktop width and on a phone. These are static HTML design studies.
-Filters and moves illustrate the proposed interaction. Product implementation waits for the owner's choice.
+The three originals show static examples of the filters and the proposed drag interaction.
 
 | Board | What to look for |
 |---|---|
 | [A · Focus](focus.html) | Can you spot the question that needs you without reading every card? |
 | [B · Lanes](lanes.html) | Can you follow a project across stages while keeping other projects visible? |
 | [C · Night](night.html) | Can you identify the person or agent holding up work on a dark board? |
-
-**Astra recommends B.** Project rows make it easy to compare stages across projects.
-For the next iteration, try A's prominent question shortcut and C's distinction between people and agents.
 
 ## Color and shape
 
@@ -41,4 +63,4 @@ its identity and the target previews the review of revision `7c9a3d`. Done is un
 Reserve a separate outline and insertion marker for movement. Green stays reserved for a completed result.
 
 The [Web Face plan](../work/web-face.md#s7-the-board) describes the intended drag, keyboard and touch behavior.
-No move in a design document sends a message or changes a task.
+Moves in the demo change only the sample data.
