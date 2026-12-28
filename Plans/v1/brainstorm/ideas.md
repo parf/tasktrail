@@ -445,14 +445,21 @@ Looked at on 2026-12-23: the configuration of team RLM (statuses, projects, labe
 - 👾 A commit that carries a task ID takes its place in the trail by itself. A commit without one is not lost: an AI
   places it, or it is shown as unplaced.
 - 👾 What happens in git moves states: a pull request opens the review, a merge ends it, a deploy closes the wait.
-- 👾 The bus forwards a match once, with no retry and no replay of what came earlier. "Nothing gets lost" then needs a
-  catch-up on our side: after a gap, read the source again.
+- 👾 A helper subscription forwards new matches once without replay. After a gap, reconcile through the
+  source helper. If it cannot recover the missing interval, show the gap and ask the AB team for support.
 - 👾 One set of actions (create, hand over, ask, answer, change a state, split) behind every way of access.
 - 👾 A manager can start a [handoff](#assigning-work-over-agent-bus) from the CLI, web or MCP. Tasktrail delivers
   handoffs, questions and notices over the bus.
 - 👾 The trail records who did each action and through which way.
 - 👾 A messenger is not a protocol of its own, but for most people it is the only face they see, so how a question
   looks there is designed, not left to the channel.
+
+## 8. Work plan
+
+- 👤 Build the backend in Rust with Tokio and Axum. Keep the system modular and release the Web Face separately.
+- 👤 Tasktrail is a client of agent-bus. Reuse its capabilities, including `#ai`. Bring gaps to the AB team.
+- 👾 The [work plan](../work/README.md) maps these decisions to releases. The
+  [AB review](../work/agent-bus.md) records what the bus already provides.
 
 ## Together
 

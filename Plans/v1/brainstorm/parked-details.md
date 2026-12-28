@@ -1,7 +1,7 @@
 # Parked details
 
-Worked out too early: mechanics, a task list and technical choices from the first draft. Nothing here is agreed. Take
-from it when an idea in [ideas.md](ideas.md) is mature.
+Historical first draft. The [current work plan](../work/README.md) supersedes this list, including the
+old language options in Q3. See [ideas.md](ideas.md) for the original concepts.
 
 ## Part 1: what waits for the person
 

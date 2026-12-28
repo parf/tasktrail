@@ -1,6 +1,11 @@
 # tasktrail v1
 
-**Stage: brainstorm.** High-level ideas only: no tasks, no code, no choice of language or storage. The name is decided.
+**Planning v1.** The backend uses Rust, Tokio and Axum. Tasktrail is an agent-bus client.
+The Web Face ships separately. Storage and frontend tooling remain open.
+
+- [Work plan](work/README.md) with subsystem boundaries, dependencies and release checks
+- [Agent-bus capabilities](work/agent-bus.md) including the Rust client, `#ai` and open integration questions
+- [Web Face](work/web-face.md) with phone scenarios, the shared contract and an independent release sequence
 
 - [Presentation](https://tasktrail.dev/deck/): the intention in 14 slides, sources in `presentation-en/`
 - [Main ideas](brainstorm/ideas.md) and what is still to discuss

@@ -3,7 +3,8 @@
 Parf asked for you on 2026-12-22: expert advisors who consult well and help create tasktrail. `#claude/parf-home` runs
 the brainstorm with Parf and is the one who asks you; answer it over agent-bus.
 
-- The project is at the **brainstorm** stage: concepts only. No code, no choice of language or storage, no task lists.
+- The project is at the **work plan** stage. Read `Plans/v1/work/README.md`. Parf chose Rust, Tokio and Axum,
+  with tasktrail as an agent-bus client and a separate Web Face. Storage and frontend tooling remain open.
 - Read `Plans/v1/brainstorm/ideas.md` (👤 = Parf's idea, 👾 = an agent's suggestion) and
   `private/brainstorm/owner-words.md` in `/home/parf/src/tasktrail`. Parf's words come first.
 - Say the most important thing first. Name what is wrong, missing or needless, and propose something concrete.
