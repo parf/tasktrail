@@ -3,6 +3,9 @@
 One workstream of the [work plan](README.md). It is built and shipped by itself, behind one contract with the core.
 The ideas it serves are in [ideas.md](../brainstorm/ideas.md).
 
+**Design first.** Compare the [three Kanban studies](../designs/README.md) before starting Web Face
+implementation, including W0. The owner chooses the direction. These HTML documents are visual references.
+
 ## What it is for
 
 The web face shows every question, task and trail the person may see, whatever the urgency
@@ -102,7 +105,16 @@ before confirmation, the screen warns that both workers may be active.
 The same tasks are laid out by any tag, with columns by one tag and rows by another
 ([Views](../brainstorm/ideas.md#views)). An empty column is not shown and comes back when a task lands in it. Fast
 filters sit one tap above the board ([Fast filters](../brainstorm/ideas.md#fast-filters)). The view says how many
-tasks it leaves out.
+tasks it leaves out. Project, assignee, size, type and time filters stay close to the board.
+
+Drag a card to reorder within a column or move it between columns. Keep the source position visible,
+show the insertion point and preview the effect before release. A normally hidden empty column becomes
+a drop target when permitted. In a two-axis view, name both changes if a move crosses a row and a column.
+Show why a destination is unavailable. Provide a keyboard and touch **Move to** action with the same choices.
+
+On release, send one move with the current card version and destination. A protected transition still
+requires its usual confirmation. On refusal or a concurrent edit, show the authoritative position and reason.
+Escape or dropping outside the board cancels the move.
 
 ### S8. Sign off, review, test
 
@@ -131,7 +143,7 @@ Each deliverable is useful by itself and ends when its acceptance checks pass. T
 | W5 | Checkboxes with short history | S5 | checkbox actions and history |
 | W6 | Assignment states, overdue notice, stop request | S6 | assign, stop request, queue and acceptance states |
 | W7 | Other kinds in my list, "pointless", "not enough", standing rules | S1, S2 | those actions |
-| W8 | Board with two axes and fast filters | S7 | view "board", tag list |
+| W8 | Board with two axes, filters, reordering and drag and drop | S7 | board, permitted moves, consequences, move action |
 | W9 | Sign-off, review and test screens | S8 | review actions, revision of a task |
 | W10 | Contradiction screen | S9 | view "contradiction" |
 
@@ -157,7 +169,7 @@ A view is a finished answer to a person's question. The core computes it for the
 | task | current statement, roles, who answers now and since when, what it waits for, both times, relations, checkboxes |
 | trail | entries with author, way of access and time, which are collapsed, what changed since a given time, which can be undone |
 | checkbox history | the last entry, and the full list on request |
-| board | cells for two chosen tags and the active filters, the empty columns, the count of tasks left out |
+| board | ordered cells for two tags, filters, empty columns, hidden counts, permitted destinations and consequences |
 | assignment | queue, acknowledgement and acceptance states, the agent asked, the time waited, stop states |
 | contradiction | both sentences with sources, the step of parting, the work done, the ways out, the recommended one |
 
@@ -173,6 +185,7 @@ do it and answers with the new state of what changed.
 - approve, sign off, return a review or a test with a result
 - open, close or reopen a checkbox, move it to a subtask
 - assign to a named agent or to the cloud, reassign, request a stop
+- reorder a card or move it to an allowed destination
 - change a state or a tag, postpone until a time or an event
 - undo a reversible automatic edit, expand or collapse comments
 - choose a way out of a contradiction
@@ -218,6 +231,8 @@ The following checks cover individual scenarios.
 - **S6.** "Queued", "acknowledged" and "accepted" are shown as different states. So are "stop requested" and "stop
   confirmed". No screen uses the word recall.
 - **S7.** An empty column is absent and returns live when a task lands in it. The count of left-out tasks is shown.
+- **S7.** Reorder a filtered list, move into an empty stage and cancel a drag. Hidden cards keep their relative order.
+  Verify the same result with touch and keyboard. A refused move cannot start automation.
 - **S8.** The review screen names the revision. A return with no result is impossible.
 - **S9.** Both sentences and both sources are visible on a phone with no sideways scrolling.
 

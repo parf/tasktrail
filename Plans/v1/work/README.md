@@ -10,6 +10,10 @@ every device, including the phone that was asleep. This is the first end-to-end 
 MCP runs over HTTP(S). Tasktrail is an agent-bus client. Keep Web Face separate.
 Astra and Fable propose the following module boundaries, build order and release checks.
 
+**Before Web Face implementation**, choose a direction from the [Kanban studies](../designs/README.md).
+The studies show a later board workflow to establish the visual language. The first web release still focuses
+on questions and answers.
+
 ## Module boundaries
 
 Start with one Rust workspace and one backend process. Separate modules by the decisions they own.

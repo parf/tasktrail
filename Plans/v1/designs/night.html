@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tasktrail · C Night · Release 1.8</title><style>
+/* Tasktrail design study C · Night — Release 1.8 board.
+   Role W4 · static HTML/CSS only, no scripts, no external assets, fictional data · 2026-12-28.
+   Direction: on a dark board, see who holds the work — agent or human, and for how long.
+   Signal contract: tinted bg + left edge + foreground icon/text always agree.
+   Red alert · amber ? needs human · orange important · pale gray minor · gray hourglass
+   waiting on agent · blue information · green done only. Never green on pending work. */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0f13; --bar:#10141b; --lane:#141924; --card:#1a2029; --card2:#1f2731;
+  --line:rgba(160,178,206,.11); --line2:rgba(160,178,206,.22);
+  --tx:#e8ecf3; --tx2:#a6b0c2; --tx3:#98a3b9;
+  --violet:#a78bfa; --violet-d:#7c5ce0; --violet-bg:rgba(124,92,224,.16);
+  --amber:#f0b429; --amber-bg:rgba(240,180,41,.09);
+  --orange:#f08b3d; --orange-bg:rgba(240,139,61,.10);
+  --red:#ef6a5a; --red-bg:rgba(239,106,90,.10);
+  --green:#3ecf8e; --blue:#5aa7f5; --blue-bg:rgba(90,167,245,.09);
+  --gray:#8b94a6; --minor:#9aa3b2;
+}
+html{background:var(--bg)}
+body{font:13px/1.45 "Inter","Segoe UI",system-ui,sans-serif;color:var(--tx);background:
+  radial-gradient(1200px 500px at 70% -10%,rgba(124,92,224,.07),transparent 60%),
+  radial-gradient(900px 420px at 8% 110%,rgba(62,201,224,.05),transparent 60%),var(--bg);
+  min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:2px solid var(--violet);outline-offset:2px;border-radius:6px}
+svg{display:block}.i{width:14px;height:14px;flex:none}.av{width:22px;height:22px;flex:none;border-radius:50%;box-shadow:0 0 0 1.5px rgba(232,236,243,.14)}
+.grow{flex:1 1 auto;min-width:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ── compact top project bar ─────────────────────────────── */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;height:50px;
+  padding:0 16px;background:rgba(16,20,27,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:750;letter-spacing:-.01em;white-space:nowrap}
+.brand .mark{width:24px;height:24px;flex:none}
+.pill-c{font-size:11px;font-weight:700;color:var(--violet);background:var(--violet-bg);
+  border:1px solid rgba(167,139,250,.35);border-radius:6px;padding:2px 7px;letter-spacing:.04em}
+.pjname{font-size:11px;color:var(--tx3);margin-left:2px;white-space:nowrap}
+.filters{display:flex;align-items:center;gap:6px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.f{display:flex;align-items:center;gap:5px;white-space:nowrap;padding:5px 9px;border-radius:8px;
+  color:var(--tx2);background:var(--card);border:1px solid var(--line);font-weight:550}
+.f b{color:var(--tx);font-weight:600}
+.f .n{font-size:10.5px;font-weight:650;color:var(--tx3);background:var(--card2);border-radius:4px;padding:0 5px;font-variant-numeric:tabular-nums}
+.f .i{width:12px;height:12px;color:var(--tx3)}
+.f.on{border-color:rgba(167,139,250,.45);color:var(--tx)}
+.f.on .i:first-child{color:var(--violet)}
+.views{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px;margin-left:4px;flex:none}
+.views button{display:flex;padding:5px 7px;border-radius:6px;color:var(--tx3)}
+.views .on{background:var(--violet-bg);color:var(--violet)}
+.team{display:flex;align-items:center;flex:none}
+.team .av{width:24px;height:24px;margin-left:-7px;box-shadow:0 0 0 2px var(--bar)}
+.team .av:first-child{margin-left:0}
+.newtask{display:flex;align-items:center;gap:6px;white-space:nowrap;margin-left:6px;padding:6px 11px;border-radius:8px;flex:none;
+  background:var(--violet-d);color:#fff;font-weight:650;box-shadow:0 2px 10px rgba(124,92,224,.35)}
+.newtask .i{width:12px;height:12px}
+
+/* ── meta line: counts + fast filters, one tap above the board ── */
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 18px 0;color:var(--tx2);font-size:12px}
+.meta b{color:var(--tx);font-weight:650}
+.fast{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.ff{display:flex;align-items:center;gap:5px;white-space:nowrap;padding:4px 9px;border-radius:7px;font-size:11.5px;font-weight:600;
+  color:var(--tx2);background:var(--card);border:1px solid var(--line)}
+.ff .n{font-size:10.5px;color:var(--tx3);font-variant-numeric:tabular-nums}
+.ff.on{color:#cdb8ff;background:var(--violet-bg);border-color:rgba(167,139,250,.45)}
+.ff.on .n{color:#cdb8ff}
+.ff .i{width:12px;height:12px}
+
+/* ── lanes: fill the first viewport ──────────────────────── */
+.board{display:grid;grid-template-columns:repeat(4,minmax(232px,1fr));gap:12px;padding:12px 18px 20px;
+  max-width:1480px;margin:0 auto;min-height:calc(100vh - 122px)}
+.lane{background:var(--lane);border:1px solid var(--line);border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:9px}
+.lane-h{display:flex;align-items:center;gap:7px;padding:2px 4px 5px;color:var(--tx2)}
+.lane-h h2{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--tx2)}
+.count{font-size:11px;font-weight:650;color:var(--tx3);background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:0 6px;font-variant-numeric:tabular-nums}
+.lane-h .i{margin-left:auto;color:var(--tx3)}
+
+/* ── cards ───────────────────────────────────────────────── */
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 11px 10px 15px;display:flex;flex-direction:column;gap:8px}
+.card::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:2px;background:transparent}
+.card .top{display:flex;align-items:center;gap:6px}
+.tid{font:600 11px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--tx3);letter-spacing:.02em}
+.chip{font-size:10.5px;font-weight:600;color:var(--tx2);background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1.5px 6px;white-space:nowrap}
+.pj{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--tx3);white-space:nowrap}
+.pj .i{width:12px;height:12px}
+.card h3{font-size:13px;font-weight:600;letter-spacing:-.005em;line-height:1.35}
+.bot{display:flex;align-items:center;gap:6px;min-height:22px}
+.note{font-size:11px;color:var(--tx3);display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note .i{width:12px;height:12px;flex:none}
+.who{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tx3);white-space:nowrap;flex:none}
+.grip{width:14px;height:14px;color:var(--tx3);opacity:.55;flex:none}
+
+/* severity and state: tinted bg + left edge + foreground agree */
+.card.await{background:linear-gradient(0deg,var(--amber-bg),var(--amber-bg)),var(--card)}
+.card.await::before{background:var(--amber)}
+.card.important{background:linear-gradient(0deg,var(--orange-bg),var(--orange-bg)),var(--card)}
+.card.important::before{background:var(--orange)}
+.card.crit{background:linear-gradient(0deg,var(--red-bg),var(--red-bg)),var(--card)}
+.card.crit::before{background:var(--red)}
+.card.minor::before{background:var(--minor)}
+.card.info{background:linear-gradient(0deg,var(--blue-bg),var(--blue-bg)),var(--card)}
+.card.waitg{border-color:rgba(139,148,166,.28)}
+.card.waitg::before{background:var(--gray)}
+.card.waitg h3{color:var(--tx2)}
+.card.done{background:var(--lane)}
+.card.done h3{color:var(--tx2)}
+.ic-red{color:var(--red)}.ic-amber{color:var(--amber)}.ic-orange{color:var(--orange)}.ic-blue{color:var(--blue)}
+.ic-green{color:var(--green)}.ic-gray{color:var(--gray)}.ic-neutral{color:var(--tx3)}.ic-violet{color:var(--violet)}
+.ok{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--green);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--lane)}
+.ok .i{width:10px;height:10px;color:#06281a}
+
+/* ── drag scene: TT-224 lifted from In progress → Review ── */
+.lift{z-index:2;transform:rotate(1.4deg) translateY(-1px);border:1px solid rgba(167,139,250,.65);
+  background:linear-gradient(0deg,rgba(124,92,224,.10),rgba(124,92,224,.10)),var(--card2);
+  box-shadow:0 14px 30px rgba(0,0,0,.5),0 3px 8px rgba(124,92,224,.25)}
+.lift .grip{color:var(--violet);opacity:1}
+.lift-tag{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:650;color:var(--violet)}
+.lift-tag .i{width:11px;height:11px}
+.ghost{border:1.5px dashed rgba(160,178,206,.30);border-radius:11px;padding:11px 12px;color:var(--tx3);font-size:11px;
+  display:flex;align-items:center;gap:6px;background:transparent}
+.cue{position:relative;display:flex;align-items:center;gap:8px;margin:2px 0}
+.cue::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;border-radius:1px;
+  background:linear-gradient(90deg,transparent,rgba(167,139,250,.85) 18%,rgba(167,139,250,.85) 82%,transparent)}
+.cue span{position:relative;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:650;color:#cdb8ff;
+  background:#241d3f;border:1px solid rgba(167,139,250,.55);border-radius:7px;padding:4px 9px;margin-left:12px;
+  box-shadow:0 0 14px rgba(124,92,224,.35)}
+.cue .i{width:12px;height:12px}
+.blocked{display:flex;align-items:center;justify-content:center;border:1.5px dashed rgba(239,106,90,.55);border-radius:11px;padding:11px;background:var(--red-bg)}
+.blocked span{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;color:#f29a8e}
+.blocked .i{width:13px;height:13px}
+
+/* ── phone: horizontal snap lanes ────────────────────────── */
+.swipe-hint{display:none}
+@media (max-width:760px){
+  .bar{height:auto;flex-wrap:wrap;padding:8px 12px;row-gap:8px}
+  .filters{order:5;flex-basis:100%;margin-left:0}
+  .views,.team{display:none}
+  .newtask span{display:none}
+  .newtask{padding:6px 8px}
+  .meta{padding:10px 12px 0}
+  .fast{margin-left:0;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .fast::-webkit-scrollbar{display:none}
+  .swipe-hint{display:flex;align-items:center;gap:6px;color:var(--tx3);font-size:11px;padding:6px 14px 0}
+  .swipe-hint .i{width:12px;height:12px}
+  .board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:10px 12px 20px;min-height:0;scrollbar-width:none}
+  .board::-webkit-scrollbar{display:none}
+  .lane{flex:0 0 84vw;max-width:350px;min-height:0;scroll-snap-align:center}
+}
+
+.note{white-space:normal}.tid,.pj{white-space:nowrap}.card .top{flex-wrap:wrap}
+.card.info .note{color:#8cc2ff}
+/* ── board state switch ── */
+input[name=scene]{position:fixed;opacity:0;pointer-events:none}
+.switch{display:flex;gap:2px;margin-left:12px;padding:3px;background:var(--card);border:1px solid var(--line2);border-radius:9px}
+.switch label{padding:4px 10px;border-radius:6px;font-weight:650;cursor:pointer;color:var(--tx2)}
+#v-drag:checked~.meta [for=v-drag],#v-normal:checked~.meta [for=v-normal]{background:var(--violet-bg);color:#cdb8ff}
+#v-drag:focus-visible~.meta [for=v-drag],#v-normal:focus-visible~.meta [for=v-normal]{outline:2px solid var(--violet)}
+.note.rest{display:none}
+#v-normal:checked~.board .note.rest{display:flex}
+#v-normal:checked~.board :is(.ghost,.cue,.blocked,.lift-tag){display:none}
+#v-normal:checked~.board .lift{transform:none;box-shadow:none;border-color:var(--line);background:var(--card)}
+#v-normal:checked~.board .lift .grip{color:var(--tx3);opacity:.55}
+#v-normal:checked~.board .lift .ic-violet{color:var(--tx3)}
+@media (max-width:760px){.switch{margin-left:0}}
+</style></head><body>
+
+<!-- glyphs: one shape, one meaning; color is never the only carrier -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-alert" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21.2 19.6H2.8Z"/><path d="M12 9.4v4.2"/><circle cx="12" cy="16.6" r=".4" fill="currentColor"/></g>
+<g id="i-q" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.7 9.6c0-1.3 1-2.3 2.3-2.3s2.3.9 2.3 2.2c0 1.6-2.3 1.8-2.3 3.3"/><circle cx="12" cy="16.4" r=".5" fill="currentColor"/></g>
+<g id="i-hg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 4h10.8M6.6 20h10.8M8 4c0 4 2.2 5.6 4 8-1.8 2.4-4 4-4 8M16 4c0 4-2.2 5.6-4 8 1.8 2.4 4 4 4 8"/></g>
+<g id="i-shield" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4 18.8 6v5.1c0 4.3-2.9 7.2-6.8 8.6-3.9-1.4-6.8-4.3-6.8-8.6V6Z"/><path d="m8.9 11.9 2.1 2.1 4.1-4.3"/></g>
+<g id="i-doc" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h6.8l4.2 4.2V20a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M13 3.4V8h4.4"/><path d="M9.3 12.4h5.4M9.3 15.8h5.4"/></g>
+<g id="i-table" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.6" y="5.2" width="16.8" height="13.6" rx="1.6"/><path d="M3.6 10h16.8M9.6 10v8.8" stroke-linecap="round"/></g>
+<g id="i-flask" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.4h4.8M10.8 3.4v4.8l-5 8.6a2.2 2.2 0 0 0 1.9 3.3h8.6a2.2 2.2 0 0 0 1.9-3.3l-5-8.6V3.4"/><path d="M8 14.6h8"/></g>
+<g id="i-gear" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 4.4v2.3M12 17.3v2.3M4.4 12h2.3M17.3 12h2.3M6.6 6.6l1.6 1.6M15.8 15.8l1.6 1.6M17.4 6.6l-1.6 1.6M8.2 15.8l-1.6 1.6"/></g>
+<g id="i-zap" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13.2 3.4 5.4 13.4h5.2L10.8 20.6l7.8-10h-5.2Z"/></g>
+<g id="i-key" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.2" cy="14.6" r="3.4"/><path d="M10.7 12.1 19.4 3.4M15.2 7.6l2.8 2.8M12.6 10.2l1.9 1.9"/></g>
+<g id="i-mail" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="5.4" width="17.2" height="13.2" rx="2"/><path d="m4.6 7.6 7.4 5.4 7.4-5.4"/></g>
+<g id="i-book" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 4.4A2.4 2.4 0 0 1 8.6 2h9.2v15.6H8.6a2.4 2.4 0 0 0-2.4 2.4Z"/><path d="M6.2 20a2.4 2.4 0 0 1 2.4-2.4h9.2"/><path d="M10.2 6.4h4.4"/></g>
+<g id="i-xdoc" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.6h8.4a2 2 0 0 1 2 2v9.2M6 3.6a2 2 0 0 0-2 2v13.2c0 .6.5 1.2 1.2 1.2h9.2a2 2 0 0 0 2-2v-2.8M6 3.6c0 1.1.9 2 2 2h5"/><path d="M16.6 18.6l2.3 2.3 3.4-3.9"/></g>
+<g id="i-dl" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v9.6M8.2 10.2l3.8 3.8 3.8-3.8"/><path d="M5 19.4h14"/></g>
+<g id="i-clock" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 2.1"/></g>
+<g id="i-grip" fill="currentColor"><circle cx="9" cy="6" r="1.25"/><circle cx="15" cy="6" r="1.25"/><circle cx="9" cy="12" r="1.25"/><circle cx="15" cy="12" r="1.25"/><circle cx="9" cy="18" r="1.25"/><circle cx="15" cy="18" r="1.25"/></g>
+<g id="i-chev" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></g>
+<g id="i-plus" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></g>
+<g id="i-board" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="5" width="6.6" height="14" rx="1.4"/><rect x="13.4" y="5" width="6.6" height="8.6" rx="1.4"/></g>
+<g id="i-list" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></g>
+<g id="i-ban" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="m6.4 6.4 11.2 11.2"/></g>
+<g id="i-dots" fill="currentColor"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></g>
+<g id="i-drop" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v8.6M8.8 9.6l3.2 3.2 3.2-3.2"/><path d="M5.4 17.4h13.2"/></g>
+<g id="i-lane" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h9M10.5 4l3.5 3.5L10.5 11"/><path d="M16 16.5H7m2.5-3.5L6 16.5l3.5 3.5"/></g>
+<!-- project pictograms: Core, Channels, Web — distinct silhouettes, one muted ink -->
+<g id="p-core" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.2 19.6 7.6v8.8L12 20.8 4.4 16.4V7.6Z"/><circle cx="12" cy="12" r="2.5"/></g>
+<g id="p-ch" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5A1.9 1.9 0 0 1 6.4 4.6h7.2a1.9 1.9 0 0 1 1.9 1.9v4.3a1.9 1.9 0 0 1-1.9 1.9H9l-3.4 2.7v-2.7h-.2a1.9 1.9 0 0 1-.9-1.9Z"/><path d="M17.3 9.3h.6a1.9 1.9 0 0 1 1.9 1.9v3.6a1.9 1.9 0 0 1-1.9 1.9h-.3v2.3l-3-2.3h-2.8"/></g>
+<g id="p-web" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.6" y="4.8" width="16.8" height="14.4" rx="2"/><path d="M3.6 9h16.8M7.2 6.9h.01M10 6.9h.01"/></g>
+<!-- avatars: robots (agents) and humans (people) stay distinct at any size -->
+<g id="ra"><circle cx="12" cy="3.2" r="1.15" fill="#3ec9e0"/><path d="M12 4v1.7" stroke="#3ec9e0" stroke-width="1.1" stroke-linecap="round"/><rect x="5" y="5.7" width="14" height="10.5" rx="5.2" fill="#3ec9e0"/><rect x="7.5" y="8.9" width="9" height="4.1" rx="2" fill="#0d0f13"/><circle cx="10" cy="11" r="1.15" fill="#e2fbff"/><circle cx="14" cy="11" r="1.15" fill="#e2fbff"/><rect x="3.3" y="9.3" width="1.7" height="3.4" rx=".85" fill="#3ec9e0" opacity=".7"/><rect x="19" y="9.3" width="1.7" height="3.4" rx=".85" fill="#3ec9e0" opacity=".7"/><path d="M8.4 17.6h7.2l1 3.2H7.4z" fill="#3ec9e0" opacity=".45"/></g>
+<g id="rb"><path d="M8.6 2.6v2.2M15.4 2.6v2.2" stroke="#9d7bf5" stroke-width="1.1" stroke-linecap="round"/><rect x="7.7" y="1.7" width="1.8" height="1.8" rx=".6" fill="#9d7bf5"/><rect x="14.5" y="1.7" width="1.8" height="1.8" rx=".6" fill="#9d7bf5"/><rect x="5.4" y="5.9" width="13.2" height="10.3" rx="3" fill="#9d7bf5"/><rect x="7.6" y="8.9" width="8.8" height="4" rx="1.8" fill="#0d0f13"/><rect x="9.1" y="10.1" width="1.8" height="1.7" rx=".5" fill="#f1eaff"/><rect x="13.1" y="10.1" width="1.8" height="1.7" rx=".5" fill="#f1eaff"/><circle cx="5.4" cy="11" r="1" fill="#9d7bf5"/><circle cx="18.6" cy="11" r="1" fill="#9d7bf5"/><path d="M8.6 17.6h6.8l1 3.2H7.6z" fill="#9d7bf5" opacity=".45"/></g>
+<g id="rc"><circle cx="12" cy="4" r="1.15" fill="#46cf8e"/><path d="M5.6 16.6v-4.6a6.4 6.4 0 0 1 12.8 0v4.6z" fill="#46cf8e"/><circle cx="9.6" cy="11.2" r="1.2" fill="#0d0f13"/><circle cx="14.4" cy="11.2" r="1.2" fill="#0d0f13"/><path d="M10 14.1c1.3.9 2.7.9 4 0" stroke="#0d0f13" stroke-width="1.1" stroke-linecap="round" fill="none"/><rect x="3.9" y="10.6" width="1.7" height="3.2" rx=".85" fill="#46cf8e" opacity=".7"/><rect x="18.4" y="10.6" width="1.7" height="3.2" rx=".85" fill="#46cf8e" opacity=".7"/><path d="M8.6 18h6.8l.9 2.8H7.7z" fill="#46cf8e" opacity=".45"/></g>
+<g id="rd"><rect x="4.8" y="5.6" width="14.4" height="10.8" rx="5.4" fill="#f0a24b"/><path d="M4.8 9.2h14.4" stroke="#0d0f13" stroke-width="1" opacity=".25"/><circle cx="12" cy="10.9" r="3.5" fill="#0d0f13"/><circle cx="12" cy="10.9" r="1.5" fill="#ffe9cf"/><rect x="3.1" y="9.4" width="1.7" height="3.2" rx=".85" fill="#f0a24b" opacity=".7"/><rect x="19.2" y="9.4" width="1.7" height="3.2" rx=".85" fill="#f0a24b" opacity=".7"/><path d="M8.6 17.8h6.8l.9 2.8H7.7z" fill="#f0a24b" opacity=".45"/></g>
+<g id="ha"><path d="M5 20.4c.5-3.5 3.3-5.5 7-5.5s6.5 2 7 5.5z" fill="#55606e"/><circle cx="12" cy="10.6" r="4.9" fill="#d9a879"/><path d="M7.05 10.1c-.35-3.5 2-5.7 4.95-5.7s5.3 2.2 4.95 5.7l-2-.6c-1.9-1.6-4-1.6-5.9 0z" fill="#46362c"/></g>
+<g id="hb"><path d="M5 20.4c.5-3.5 3.3-5.5 7-5.5s6.5 2 7 5.5z" fill="#4d5a52"/><circle cx="12" cy="10.8" r="4.8" fill="#c98d63"/><circle cx="12" cy="4.2" r="1.9" fill="#241d18"/><path d="M7.2 10.6c-.3-3.6 2-5.9 4.8-5.9s5.1 2.3 4.8 5.9l-1.9-.7c-1.8-1.7-4-1.7-5.8 0z" fill="#241d18"/></g>
+<g id="hc"><path d="M5 20.4c.5-3.5 3.3-5.5 7-5.5s6.5 2 7 5.5z" fill="#6e4f3a"/><circle cx="12" cy="10.7" r="4.8" fill="#e6b58c"/><path d="M7 10.4c-.2-1.5.4-2.9 1.5-3.8.4 1 .9 1.3 1.6.7.3-1.2 1.1-1.9 1.9-1.9s1.6.7 1.9 1.9c.7.6 1.2.3 1.6-.7 1.1.9 1.7 2.3 1.5 3.8l-1.6-.9c-1.7-1.5-3.5-1.5-5.2 0z" fill="#33261e"/><circle cx="10" cy="11.3" r="1.5" fill="none" stroke="#1a1d22" stroke-width=".9"/><circle cx="14" cy="11.3" r="1.5" fill="none" stroke="#1a1d22" stroke-width=".9"/><path d="M11.5 11.3h1" stroke="#1a1d22" stroke-width=".9"/></g>
+</defs></svg>
+
+<!-- compact top project bar; logo echoes site/favicon.svg: dotted path + amber dot -->
+<input type="radio" name="scene" id="v-drag" checked><input type="radio" name="scene" id="v-normal">
+<header class="bar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1a237e"/><path d="M4.5 17.5C9 17.5 9 11.5 13 11.5s5-5.5 7-6.6" fill="none" stroke="#c9d3fb" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.5 3.4"/><circle cx="13" cy="11.5" r="3.1" fill="#fdb322"/></svg>
+    <span>Tasktrail</span>
+    <span class="pill-c">C · NIGHT</span>
+  </div>
+  <span class="pjname">Release 1.8 · Kanban</span>
+  <nav class="filters" aria-label="Filters">
+    <button class="f" aria-label="Filter by project, 3 projects"><svg class="i" viewBox="0 0 24 24"><use href="#p-core"/></svg>Project <b>All</b><span class="n">3</span><svg class="i" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button>
+    <button class="f on" aria-label="Filter by assignee, 6 active"><svg class="i" viewBox="0 0 24 24"><use href="#i-lane"/></svg>Assignee <b>Everyone</b><span class="n">6</span><svg class="i" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button>
+    <button class="f" aria-label="Filter by size"><svg class="i" viewBox="0 0 24 24"><use href="#i-list"/></svg>Size <b>Any</b><span class="n">12</span><svg class="i" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button>
+    <button class="f" aria-label="Filter by type"><svg class="i" viewBox="0 0 24 24"><use href="#i-alert"/></svg>Type <b>All</b><svg class="i" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button>
+    <button class="f" aria-label="Filter by time, 9 this week"><svg class="i" viewBox="0 0 24 24"><use href="#i-clock"/></svg>When <b>This week</b><span class="n">9</span><svg class="i" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button>
+  </nav>
+  <div class="views" aria-label="View">
+    <button class="on" aria-label="Board view"><svg class="i" viewBox="0 0 24 24"><use href="#i-board"/></svg></button>
+    <button aria-label="List view"><svg class="i" viewBox="0 0 24 24"><use href="#i-list"/></svg></button>
+  </div>
+  <div class="team" aria-label="On this board: you, Spark, Patch">
+    <svg class="av" viewBox="0 0 24 24"><use href="#ha"/></svg>
+    <svg class="av" viewBox="0 0 24 24"><use href="#ra"/></svg>
+    <svg class="av" viewBox="0 0 24 24"><use href="#rb"/></svg>
+  </div>
+  <button class="newtask"><svg class="i" viewBox="0 0 24 24"><use href="#i-plus"/></svg><span>New task</span></button>
+</header>
+
+<!-- counts + fast filters: one tap above the board, no query builder -->
+<div class="meta">
+  <span><b>12 tasks</b> · <b style="color:var(--amber)">2 need you</b> · 1 waiting on an agent · 1 important</span>
+  <div class="switch" role="group" aria-label="Board state"><label for="v-normal">Normal board</label><label for="v-drag">Preview drag</label></div>
+  <div class="fast" aria-label="Fast filters">
+    <button class="ff on"><svg class="i" viewBox="0 0 24 24"><use href="#i-q"/></svg>Awaiting me<span class="n">2</span></button>
+    <button class="ff"><svg class="i ic-gray" viewBox="0 0 24 24"><use href="#i-hg"/></svg>Waiting on agent<span class="n">1</span></button>
+    <button class="ff"><svg class="i ic-red" viewBox="0 0 24 24"><use href="#i-alert"/></svg>Alerts<span class="n">1</span></button>
+    <button class="ff"><svg class="i" viewBox="0 0 24 24" style="color:var(--orange)"><use href="#i-alert"/></svg>Important<span class="n">1</span></button>
+  </div>
+</div>
+
+<main class="board">
+
+  <!-- BACKLOG -->
+  <section class="lane" aria-label="Backlog, 4 tasks">
+    <div class="lane-h"><h2>Backlog</h2><span class="count">4</span><svg class="i" viewBox="0 0 24 24"><use href="#i-dots"/></svg></div>
+
+    <article class="card crit await" draggable="true">
+      <div class="top"><svg class="i ic-red" viewBox="0 0 24 24" aria-label="Alert"><use href="#i-alert"/></svg><span class="tid">TT-218</span><span class="grow"></span><span class="pj"><svg class="i" viewBox="0 0 24 24"><use href="#p-core"/></svg>Core</span><span class="chip">M</span><span class="chip">today</span><svg class="grip" viewBox="0 0 24 24"><use href="#i-grip"/></svg></div>
+      <h3>Retry failed exports</h3>
+      <div class="bot"><span class="note" style="color:#e08578"><svg class="i ic-red" viewBox="0 0 24 24"><use href="#i-alert"/></svg>3 exports failed since 06:20 · retry or archive</span><span class="grow"></span><span class="who">you<svg class="av" viewBox="0 0 24 24" role="img" aria-label="Assigned to you"><use href="#ha"/></svg></span></div>
+    </article>
+
+    <article class="card await" draggable="true">
+      <div class="top"><svg class="i ic-amber" viewBox="0 0 24 24" aria-label="Open question"><use href="#i-q"/></svg><span class="tid">TT-221</span><span class="grow"></span><span class="pj"><svg class="i" viewBox="0 0 24 24"><use href="#p-core"/></svg>Core</span><span class="chip">S</span><span class="chip">today</span><svg class="grip" viewBox="0 0 24 24"><use href="#i-grip"/></svg></div>
+      <h3>Choose a retention period</h3>
+      <div class="bot"><span class="note" style="color:#d9a93e"><svg class="i ic-amber" viewBox="0 0 24 24"><use href="#i-q"/></svg>needs your decision · 30 / 90 / 365 days</span><span class="grow"></span><span class="who">you<svg class="av" viewBox="0 0 24 24" role="img" aria-label="Assigned to you"><use href="#ha"/></svg></span></div>
+    </article>
+
+    <article class="card important" draggable="true">
+      <div class="top"><svg class="i ic-orange" viewBox="0 0 24 24" aria-label="Important"><use href="#i-key"/></svg><span class="tid">TT-247</span><span class="grow"></span><span class="pj"><svg class="i" viewBox="0 0 24 24"><use href="#p-core"/></svg>Core</span><span class="chip">L</span><span class="chip">this week</span><svg class="grip" viewBox="0 0 24 24"><use href="#i-grip"/></svg></div>
+      <h3>Move webhook secrets to the vault</h3>
+      <div class="bot"><span class="note" style="color:#e3a06b"><svg class="i ic-orange" viewBox="0 0 24 24"><use href="#i-clock"/></svg>audit closes Friday · secrets still in config</span><span class="grow"></span><span class="who">Solder<svg class="av" viewBox="0 0 24 24" role="img" aria-label="Assigned to agent Solder"><use href="#rc"/></svg></span></div>
+    </article>
+
+    <article class="card minor" draggable="true">
+      <div class="top"><svg class="i ic-neutral" viewBox="0 0 24 24" aria-label="Retirement task"><use href="#i-xdoc"/></svg><span class="tid">TT-249</span><span class="grow"></span><span class="pj"><svg class="i" viewBox="0 0 24 24"><use href="#p-web"/></svg>Web</span><span class="chip">S</span><span class="chip">later</span><svg class="grip" viewBox="0 0 24 24"><use href="#i-grip"/></svg></div>
+      <h3>Retire the legacy changelog page</h3>
+      <div class="bot"><span class="note">redirects to Release notes · low value</span><span class="grow"></span><span class="who">Patch<svg class="av" viewBox="0 0 24 24" role="img" aria-label="Assigned to agent Patch"><use href="#rb"/></svg></span></div>
+    </article>
+  </section>
+
+  <!-- IN PROGRESS — TT-224 lifted mid-drag toward Review -->
+  <section class="lane" aria-label="In progress, 3 tasks">
+    <div class="lane-h"><h2>In progress</h2><span class="count">3</span><svg class="i" viewBox="0 0 24 24"><use href="#i-dots"/></svg></div>
+
+    <article class="card lift" draggable="true">
+      <div class="top"><svg class="i ic-violet" viewBox="0 0 24 24" aria-label="Preview table"><use href="#i-table"/></svg><span class="tid">TT-224</span><span class="grow"></span><span class="pj"><svg class="i" viewBox="0 0 24 24"><use href="#p-core"/></svg>Core</span><span class="chip">M</span><span class="chip">since 09:12</span><svg class="grip" viewBox="0 0 24 24"><use href="#i-grip"/></svg></div>
+      <h3>Add CSV preview</h3>
+      <div class="bot"><span class="note rest">preview table · in progress</span><span class="lift-tag"><svg class="i" viewBox="0 0 24 24"><use href="#i-drop"/></svg>lifted · drop on Review</span><span class="grow"></span><span class="who">Spark<svg class="av" viewBox="0 0 24 24" role="img" aria-label="Held by agent Spark"><use href="#ra"/></svg></span></div>
+    </article>
+
+    <div class="ghost" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" style="opacity:.6"><use href="#i-table"/></svg><span class="tid">TT-224</span> source slot · card lifted toward Review</div>
+
+    <article class="card waitg" draggable="true">
+      <div class="top"><svg class="i ic-neutral" viewBox="0 0 24 24" aria-label="Test task"><use href="#i-flask"/></svg><span class="tid">TT-212</span><span class="grow"></span><span class="pj"><svg class="i" viewBox="0 0 24 24"><use href="#p-ch"/></svg>Channels</span><span class="chip">M</span><span class="chip">since 08:05</span><svg class="grip" viewBox="0 0 24 24"><use href="#i-grip"/></svg></div>
+      <h3>Test the import queue</h3>
+      <div class="bot"><span class="note"><svg class="i ic-gray" viewBox="0 0 24 24" aria-label="Waiting on agent"><use href="#i-hg"/></svg>waiting on agent Furnace · 2h 14m</span><span class="grow"></span><span class="who">Furnace<svg class="av" viewBox="0 0 24 24" role="img" aria-label="Held by agent Furnace"><use href="#rd"/></svg></span></div>
+    </article>
+
+    <article class="card" draggable="true">
+      <div class="top"><svg class="i ic-neutral" viewBox="0 0 24 24" aria-label="Caching task"><use href="#i-zap"/></svg><span class="tid">TT-246</span><span class="grow"></span><span class="pj"><svg class="i" viewBox="0 0 24 24"><use href="#p-core"/></svg>Core</span><span class="chip">S</span><span class="chip">since 09:40</span><svg class="grip" viewBox="0 0 24 24"><use href="#i-grip"/></svg></div>
+      <h3>Cache invitation tokens</h3>
+      <div class="bot"><span class="note">2 of 3 checks green · no pending work</span><span class="grow"></span><span class="who">Piper<svg class="av" viewBox="0 0 24 24" role="img" aria-label="Held by Piper"><use href="#hb"/></svg></span></div>
+    </article>
+  </section>
+
+  <!-- REVIEW — insertion cue shows exactly where TT-224 will land -->
+  <section class="lane" aria-label="Review, 3 tasks">
+    <div class="lane-h"><h2>Review</h2><span class="count">3</span><svg class="i" viewBox="0 0 24 24"><use href="#i-dots"/></svg></div>
+
+    <div class="cue"><span><svg class="i" viewBox="0 0 24 24"><use href="#i-drop"/></svg>Start review · 7c9a3d</span></div>
+
+    <article class="card info" draggable="true">
+      <div class="top"><svg class="i ic-blue" viewBox="0 0 24 24" aria-label="Information"><use href="#i-book"/></svg><span class="tid">TT-211</span><span class="grow"></span><span class="pj"><svg class="i" viewBox="0 0 24 24"><use href="#p-web"/></svg>Web</span><span class="chip">S</span><span class="chip">review · 45m</span><svg class="grip" viewBox="0 0 24 24"><use href="#i-grip"/></svg></div>
+      <h3>Update release notes</h3>
+      <div class="bot"><span class="note"><svg class="i ic-blue" viewBox="0 0 24 24"><use href="#i-book"/></svg>draft by Patch · safe to skip reading</span><span class="grow"></span><span class="who">Quill<svg class="av" viewBox="0 0 24 24" role="img" aria-label="In review with Quill"><use href="#hc"/></svg></span></div>
+    </article>
+
+    <article class="card" draggable="true">
+      <div class="top"><svg class="i ic-neutral" viewBox="0 0 24 24" aria-label="Access task"><use href="#i-key"/></svg><span class="tid">TT-248</span><span class="grow"></span><span class="pj"><svg class="i" viewBox="0 0 24 24"><use href="#p-core"/></svg>Core</span><span class="chip">L</span><span class="chip">review · 2h</span><svg class="grip" viewBox="0 0 24 24"><use href="#i-grip"/></svg></div>
+      <h3>Map SSO groups to roles</h3>
+      <div class="bot"><span class="note">built by Spark · 2 roles unresolved</span><span class="grow"></span><span class="who">Piper<svg class="av" viewBox="0 0 24 24" role="img" aria-label="In review with Piper"><use href="#hb"/></svg></span></div>
+    </article>
+
+    <article class="card" draggable="true">
+      <div class="top"><svg class="i ic-neutral" viewBox="0 0 24 24" aria-label="Invitations task"><use href="#i-mail"/></svg><span class="tid">TT-245</span><span class="grow"></span><span class="pj"><svg class="i" viewBox="0 0 24 24"><use href="#p-ch"/></svg>Channels</span><span class="chip">M</span><span class="chip">review · 1d</span><svg class="grip" viewBox="0 0 24 24"><use href="#i-grip"/></svg></div>
+      <h3>Rate-limit invitation sends</h3>
+      <div class="bot"><span class="note">built by Piper · awaiting reviewer</span><span class="grow"></span><span class="who">Solder<svg class="av" viewBox="0 0 24 24" role="img" aria-label="In review with agent Solder"><use href="#rc"/></svg></span></div>
+    </article>
+  </section>
+
+  <!-- DONE — settled work dimmed with green check; TT-224 cannot drop here -->
+  <section class="lane" aria-label="Done, 2 tasks">
+    <div class="lane-h"><h2>Done</h2><span class="count">2</span><svg class="i" viewBox="0 0 24 24"><use href="#i-dots"/></svg></div>
+
+    <div class="blocked"><span><svg class="i" viewBox="0 0 24 24"><use href="#i-ban"/></svg>Review required</span></div>
+
+    <article class="card done" draggable="true">
+      <span class="ok"><svg class="i" viewBox="0 0 24 24"><use href="#i-shield"/></svg></span>
+      <div class="top"><svg class="i ic-green" viewBox="0 0 24 24" aria-label="Verified fix"><use href="#i-shield"/></svg><span class="tid">TT-203</span><span class="grow"></span><span class="pj"><svg class="i" viewBox="0 0 24 24"><use href="#p-ch"/></svg>Channels</span><span class="chip">S</span><span class="chip">closed · yesterday</span><svg class="grip" viewBox="0 0 24 24"><use href="#i-grip"/></svg></div>
+      <h3>Fix duplicate invites</h3>
+      <div class="bot"><span class="note">verified by Quill · regression test added</span><span class="grow"></span><span class="who">Quill<svg class="av" viewBox="0 0 24 24" role="img" aria-label="Closed by Quill"><use href="#hc"/></svg></span></div>
+    </article>
+
+    <article class="card done" draggable="true">
+      <span class="ok"><svg class="i" viewBox="0 0 24 24"><use href="#i-shield"/></svg></span>
+      <div class="top"><svg class="i ic-neutral" viewBox="0 0 24 24" aria-label="Export task"><use href="#i-dl"/></svg><span class="tid">TT-209</span><span class="grow"></span><span class="pj"><svg class="i" viewBox="0 0 24 24"><use href="#p-core"/></svg>Core</span><span class="chip">M</span><span class="chip">closed · 2d ago</span><svg class="grip" viewBox="0 0 24 24"><use href="#i-grip"/></svg></div>
+      <h3>Shrink export payload</h3>
+      <div class="bot"><span class="note">−41% payload · all checks green</span><span class="grow"></span><span class="who">Spark<svg class="av" viewBox="0 0 24 24" role="img" aria-label="Closed by agent Spark"><use href="#ra"/></svg></span></div>
+    </article>
+  </section>
+
+</main>
+
+<p class="swipe-hint"><svg class="i" viewBox="0 0 24 24"><use href="#i-lane"/></svg>Swipe to see other columns</p>
+
+
+</body></html>
